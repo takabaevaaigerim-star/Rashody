@@ -25,7 +25,8 @@ h1 {
   margin-bottom: 8px;
 }
 
-header p {
+header p,
+.section-hint {
   color: #68757d;
 }
 
@@ -46,7 +47,8 @@ h3 {
   font-size: 18px;
 }
 
-form {
+form,
+#category-limit-fields {
   display: grid;
   gap: 16px;
 }
@@ -103,6 +105,15 @@ select:focus-visible {
   display: none;
 }
 
+[hidden] {
+  display: none !important;
+}
+
+#bank-field {
+  display: grid;
+  gap: 16px;
+}
+
 .summary {
   background: #e8f5ef;
 }
@@ -114,24 +125,22 @@ select:focus-visible {
   margin-bottom: 0;
 }
 
-#category-totals {
+#category-totals,
+#category-budget-list {
   display: grid;
   gap: 12px;
 }
 
-#category-totals p {
+#category-totals p,
+.category-budget-item p {
   display: flex;
   justify-content: space-between;
-  align-items: center;
   gap: 12px;
-  margin: 0;
-  padding: 12px 0;
-  border-bottom: 1px solid #e5eaed;
+  margin: 8px 0;
 }
 
 #category-totals strong {
   color: #19765c;
-  white-space: nowrap;
 }
 
 .expense {
@@ -179,19 +188,12 @@ select:focus-visible {
   background: #fbdada;
 }
 
-#empty-message {
-  color: #68757d;
-}
-
-[hidden] {
-  display: none !important;
-}
-
 .budget-card {
   border: 1px solid #d7e6dc;
 }
 
-#budget-result {
+#budget-result,
+.category-budget-details {
   margin-top: 24px;
 }
 
@@ -202,33 +204,35 @@ select:focus-visible {
   margin: 14px 0;
 }
 
-.budget-line strong {
-  white-space: nowrap;
-}
-
-.progress-track {
+.progress-track,
+.category-progress {
+  width: 100%;
   height: 12px;
-  border-radius: 20px;
   background: #e3ebe6;
+  border-radius: 20px;
   overflow: hidden;
-  margin-top: 18px;
+  margin-top: 14px;
 }
 
-#progress-fill {
+#progress-fill,
+.category-progress-fill {
   height: 100%;
-  width: 0%;
   background: #19765c;
   border-radius: 20px;
   transition: width 0.2s ease;
 }
 
-#progress-fill.over-budget {
-  background: #c62828;
+#progress-fill.over-budget,
+.category-progress-fill.over-budget {
+  background: #dc4545;
 }
 
-#budget-percent {
+#budget-percent,
+.category-progress-caption {
+  display: block;
+  margin-top: 8px;
   color: #68757d;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .remaining {
@@ -246,6 +250,31 @@ select:focus-visible {
   color: #c62828;
 }
 
+.category-budget-item {
+  padding: 16px;
+  background: #f7faf8;
+  border: 1px solid #e2eae5;
+  border-radius: 10px;
+}
+
+.category-budget-item h4 {
+  margin: 0 0 12px;
+}
+
+.category-over-budget {
+  border-color: #e7b1b1;
+  background: #fff8f8;
+}
+
+.category-warning {
+  color: #b42323;
+  font-weight: bold;
+}
+
+#empty-message {
+  color: #68757d;
+}
+
 @media (max-width: 375px) {
   .container {
     padding: 16px 10px;
@@ -253,10 +282,6 @@ select:focus-visible {
 
   .card {
     padding: 16px;
-  }
-
-  h1 {
-    font-size: 26px;
   }
 
   .expense {
@@ -267,94 +292,4 @@ select:focus-visible {
     width: 100%;
     justify-content: space-between;
   }
-
-  .budget-line {
-    flex-wrap: wrap;
-  }
-}
-
-.section-hint {
-  color: #68757d;
-  margin-bottom: 20px;
-}
-
-#category-limit-form {
-  display: grid;
-  gap: 16px;
-}
-
-.category-budget-details {
-  margin-top: 28px;
-  border-top: 1px solid #e5eaed;
-  padding-top: 16px;
-}
-
-#category-budget-list {
-  display: grid;
-  gap: 14px;
-}
-
-.category-budget-item {
-  padding: 16px;
-  background: #f7faf8;
-  border: 1px solid #e2eae5;
-  border-radius: 10px;
-}
-
-.category-budget-item h4 {
-  margin: 0 0 12px;
-  font-size: 16px;
-}
-
-.category-budget-item p {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 8px 0;
-}
-
-.category-budget-item strong {
-  text-align: right;
-  overflow-wrap: anywhere;
-}
-
-.category-progress {
-  width: 100%;
-  height: 10px;
-  margin-top: 14px;
-  background: #e3ebe6;
-  border-radius: 20px;
-  overflow: hidden;
-}
-
-.category-progress-fill {
-  height: 100%;
-  width: 0;
-  background: #19765c;
-  border-radius: 20px;
-  transition: width 0.2s ease;
-}
-
-.category-progress-caption {
-  display: block;
-  margin-top: 8px;
-  color: #68757d;
-  font-size: 13px;
-}
-
-/* Урок 10 — шаг 4: перерасход */
-
-.category-over-budget {
-  border-color: #e7b1b1;
-  background: #fff8f8;
-}
-
-.category-progress-fill.over-budget {
-  background: #dc4545;
-}
-
-.category-warning {
-  color: #b42323;
-  font-weight: bold;
-  margin-top: 12px !important;
 }
