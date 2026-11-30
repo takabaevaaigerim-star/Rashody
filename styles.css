@@ -358,7 +358,3 @@ select:focus-visible {
   font-weight: bold;
   margin-top: 12px !important;
 }
-/* Урок 11 — проверка git revert */
-body {
-  background: yellow;
-}
