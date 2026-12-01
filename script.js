@@ -433,6 +433,99 @@
     }
   }
 
+  // ДЗ 4 — Шаг 4: копирование отчёта.
+
+  function renderAnalyticsReport(
+    selectedMonth, selectedExpenses, total
+  ) {
+    const top = analyticsTopCategories(selectedExpenses);
+
+    const previousMonth =
+      analyticsPreviousMonth(selectedMonth);
+
+    const previousTotal = expenses
+      .filter(expense =>
+        expense.date.slice(0, 7) === previousMonth
+      )
+      .reduce((sum, expense) =>
+        sum + expense.amount, 0
+      );
+
+    const lines = [
+      "Мои финансы — отчёт за " +
+        analyticsMonthLabel(selectedMonth),
+      "",
+      "Всего расходов: " + money(total),
+      "",
+      "Топ-3 категории:"
+    ];
+
+    if (top.length === 0) {
+      lines.push("Нет расходов за этот месяц.");
+    } else {
+      top.forEach(([category, amount], index) => {
+        lines.push(
+          (index + 1) + ". " + category +
+          " — " + money(amount)
+        );
+      });
+    }
+
+    lines.push(
+      "",
+      "Предыдущий месяц: " + money(previousTotal),
+      $("comparison-result").textContent
+    );
+
+    $("analytics-report").textContent = lines.join("\n");
+    $("analytics-copy-status").textContent = "";
+  }
+
+  async function copyAnalyticsReport() {
+    const report = $("analytics-report").textContent;
+    const status = $("analytics-copy-status");
+
+    try {
+      if (navigator.clipboard &&
+          navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(report);
+        status.textContent = "Отчёт скопирован!";
+        return;
+      }
+    } catch (error) {
+      // Пробуем альтернативный способ.
+    }
+
+    const field = document.createElement("textarea");
+    field.value = report;
+    field.setAttribute("readonly", "");
+    field.style.position = "fixed";
+    field.style.opacity = "0";
+
+    document.body.appendChild(field);
+
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+
+    let copied = false;
+
+    try {
+      copied = document.execCommand("copy");
+    } catch (error) {
+      copied = false;
+    } finally {
+      field.remove();
+    }
+
+    if (copied) {
+      status.textContent = "Отчёт скопирован!";
+    } else {
+      status.textContent =
+        "Не удалось скопировать автоматически. " +
+        "Выделите текст отчёта и скопируйте вручную.";
+    }
+  }
+
   function renderAnalytics() {
     const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
 
@@ -449,6 +542,7 @@
     renderAnalyticsChart(selectedExpenses, total);
     renderAnalyticsTop(selectedExpenses, total);
     renderAnalyticsComparison(selectedMonth, total);
+    renderAnalyticsReport(selectedMonth, selectedExpenses, total);
   }
 
   function render() {
@@ -695,6 +789,10 @@
     "change", renderAnalytics
   );
   $("analytics-month").addEventListener("change", renderAnalytics);
+  $("analytics-copy-button").addEventListener(
+    "click", copyAnalyticsReport
+  );
+
   $("date").value = today();
   updateBankField();
   renderLimitFields();

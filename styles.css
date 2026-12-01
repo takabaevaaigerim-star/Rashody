@@ -496,3 +496,35 @@ select:focus-visible {
   color: #19765c;
   background: #e8f5ef;
 }
+
+
+/* ДЗ 4 — Шаг 4: финансовый отчёт */
+
+#analytics-report {
+  background: #f7faf8;
+  border: 1px solid #e2eae5;
+  border-radius: 12px;
+  padding: 18px;
+  font-family: Arial, sans-serif;
+  font-size: 15px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #263238;
+}
+
+#analytics-copy-button {
+  width: 100%;
+  margin-top: 10px;
+}
+
+#analytics-copy-status {
+  color: #19765c;
+  font-size: 14px;
+  line-height: 1.5;
+  margin-bottom: 0;
+}
+
+#analytics-copy-status:empty {
+  display: none;
+}
