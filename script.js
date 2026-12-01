@@ -278,6 +278,161 @@
     $("analytics-chart-total").textContent = money(total);
   }
 
+  // ДЗ 4 — Шаг 3: топ-3 и сравнение месяцев.
+
+  function analyticsMonthLabel(value) {
+    const parts = value.split("-");
+    const names = [
+      "Январь", "Февраль", "Март",
+      "Апрель", "Май", "Июнь",
+      "Июль", "Август", "Сентябрь",
+      "Октябрь", "Ноябрь", "Декабрь"
+    ];
+
+    return names[Number(parts[1]) - 1]
+      + " " + parts[0];
+  }
+
+  function analyticsPreviousMonth(value) {
+    const parts = value.split("-");
+    let year = Number(parts[0]);
+    let selected = Number(parts[1]) - 1;
+
+    if (selected === 0) {
+      selected = 12;
+      year -= 1;
+    }
+
+    return String(year).padStart(4, "0")
+      + "-" + String(selected).padStart(2, "0");
+  }
+
+  function analyticsTopCategories(selectedExpenses) {
+    const totals = Object.fromEntries(
+      categories.map(category => [category, 0])
+    );
+
+    selectedExpenses.forEach(expense => {
+      totals[expense.category] += expense.amount;
+    });
+
+    return Object.entries(totals)
+      .filter(([category, amount]) => amount > 0)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 3);
+  }
+
+  function renderAnalyticsTop(selectedExpenses, total) {
+    const container = $("analytics-top-list");
+    container.replaceChildren();
+
+    const top = analyticsTopCategories(selectedExpenses);
+
+    $("analytics-top-empty").hidden = top.length > 0;
+
+    top.forEach(([category, amount], index) => {
+      const percentage = total > 0
+        ? amount / total * 100 : 0;
+
+      const item = document.createElement("div");
+      item.className = "analytics-top-item";
+
+      const row = document.createElement("div");
+      row.className = "comparison-row";
+
+      row.appendChild(text(
+        "span", (index + 1) + ". " + category
+      ));
+
+      row.appendChild(text("strong", money(amount)));
+      item.appendChild(row);
+
+      const track = document.createElement("div");
+      track.className = "comparison-track";
+
+      const fill = document.createElement("div");
+      fill.className = "analytics-top-fill";
+      fill.style.width = percentage + "%";
+
+      track.appendChild(fill);
+      item.appendChild(track);
+
+      item.appendChild(text(
+        "small",
+        percentage.toFixed(1).replace(".", ",")
+          + "% всех расходов",
+        "analytics-top-caption"
+      ));
+
+      container.appendChild(item);
+    });
+  }
+
+  function renderAnalyticsComparison(selectedMonth, total) {
+    const previousMonth =
+      analyticsPreviousMonth(selectedMonth);
+
+    const previousTotal = expenses
+      .filter(expense =>
+        expense.date.slice(0, 7) === previousMonth
+      )
+      .reduce((sum, expense) =>
+        sum + expense.amount, 0
+      );
+
+    $("comparison-previous-label").textContent =
+      analyticsMonthLabel(previousMonth);
+
+    $("comparison-current-label").textContent =
+      analyticsMonthLabel(selectedMonth);
+
+    $("comparison-previous-total").textContent =
+      money(previousTotal);
+
+    $("comparison-current-total").textContent =
+      money(total);
+
+    const maximum = Math.max(previousTotal, total, 1);
+
+    $("comparison-previous-bar").style.width =
+      previousTotal / maximum * 100 + "%";
+
+    $("comparison-current-bar").style.width =
+      total / maximum * 100 + "%";
+
+    const difference = total - previousTotal;
+    const result = $("comparison-result");
+
+    result.className = "";
+
+    if (difference === 0) {
+      result.textContent = total === 0
+        ? "В обоих месяцах нет расходов."
+        : "Расходы не изменились.";
+      return;
+    }
+
+    const percentage = previousTotal > 0
+      ? " (" + (
+          Math.abs(difference) / previousTotal * 100
+        ).toFixed(1).replace(".", ",") + "%)"
+      : "";
+
+    if (difference > 0) {
+      result.textContent =
+        "Расходы увеличились на "
+        + money(difference) + percentage;
+
+      result.className = "comparison-increase";
+    } else {
+      result.textContent =
+        "Расходы уменьшились на "
+        + money(Math.abs(difference)) + percentage;
+
+      result.className = "comparison-decrease";
+    }
+  }
+
   function renderAnalytics() {
     const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
 
@@ -292,6 +447,8 @@
     $("analytics-total").textContent = money(total);
     $("analytics-empty").hidden = selectedExpenses.length > 0;
     renderAnalyticsChart(selectedExpenses, total);
+    renderAnalyticsTop(selectedExpenses, total);
+    renderAnalyticsComparison(selectedMonth, total);
   }
 
   function render() {
