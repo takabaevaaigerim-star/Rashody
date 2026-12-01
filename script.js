@@ -176,7 +176,6 @@
     }
 
     $("budget-result").hidden = false;
-    $("budget-input").value = String(budget);
 
     const remaining = budget - total;
     const percentage = total / budget * 100;
@@ -718,6 +717,7 @@
     }
 
     budgets = next;
+    $("budget-input").value = String(amount);
     $("budget-error").textContent = "";
     render();
   });
@@ -777,6 +777,10 @@
   budgets = loadedBudgets && typeof loadedBudgets === "object"
     && !Array.isArray(loadedBudgets)
     ? loadedBudgets : {};
+  const savedBudget = budgets[month()];
+  if (Number.isSafeInteger(savedBudget) && savedBudget > 0) {
+    $("budget-input").value = String(savedBudget);
+  }
 
   const loadedLimits = readJSON(LIMIT_KEY, {});
   limits = loadedLimits && typeof loadedLimits === "object"
