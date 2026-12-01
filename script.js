@@ -526,6 +526,27 @@
     }
   }
 
+  function addAnalyticsYear(year) {
+    if (!Number.isInteger(year) || year < 1 || year > 9999) return;
+
+    const select = $("analytics-year");
+    let before = null;
+
+    for (const option of select.options) {
+      const optionYear = Number(option.value);
+      if (optionYear === year) return;
+      if (optionYear < year) {
+        before = option;
+        break;
+      }
+    }
+
+    const option = document.createElement("option");
+    option.value = String(year).padStart(4, "0");
+    option.textContent = String(year);
+    select.insertBefore(option, before);
+  }
+
   function renderAnalytics() {
     const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
 
@@ -671,6 +692,7 @@
     }
 
     expenses = next;
+    addAnalyticsYear(Number($("date").value.slice(0, 4)));
     $("error").textContent = "";
     $("amount").value = "";
     $("comment").value = "";
@@ -764,9 +786,7 @@
   const currentYear = new Date().getFullYear();
 
   const savedYears = expenses
-    .map(expense => Number(expense.date.slice(0, 4)))
-    .filter(year => Number.isInteger(year)
-      && year >= 1 && year <= 9999);
+    .map(expense => Number(expense.date.slice(0, 4)));
 
   const years = new Set(savedYears);
 
@@ -775,12 +795,7 @@
     years.add(year);
   }
 
-  [...years].sort((a, b) => b - a).forEach(year => {
-    const option = document.createElement("option");
-    option.value = String(year).padStart(4, "0");
-    option.textContent = String(year);
-    $("analytics-year").appendChild(option);
-  });
+  [...years].sort((a, b) => a - b).forEach(addAnalyticsYear);
 
   $("analytics-year").value = String(currentYear);
   $("analytics-month").value = today().slice(5, 7);
