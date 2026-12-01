@@ -201,6 +201,83 @@
   }
 
   // ДЗ 4 — Шаг 1: аналитика расходов.
+  // ДЗ 4 — Шаг 2: круговая диаграмма.
+  function renderAnalyticsChart(selectedExpenses, total) {
+    const chart = $("analytics-chart");
+    const legend = $("analytics-chart-legend");
+
+    legend.replaceChildren();
+
+    $("analytics-chart-content").hidden = total === 0;
+    $("analytics-chart-empty").hidden = total > 0;
+
+    if (total === 0) {
+      chart.style.background = "#e3ebe6";
+      $("analytics-chart-total").textContent = money(0);
+      return;
+    }
+
+    const colors = [
+      "#19765c", "#e5b65c", "#7098d1",
+      "#e58b76", "#9276c5", "#56b8b0",
+      "#d68eb4", "#81965a", "#b28a68",
+      "#83919c"
+    ];
+
+    const totals = Object.fromEntries(
+      categories.map(category => [category, 0])
+    );
+
+    selectedExpenses.forEach(expense => {
+      totals[expense.category] += expense.amount;
+    });
+
+    const entries = Object.entries(totals)
+      .filter(([category, amount]) => amount > 0)
+      .sort((a, b) => b[1] - a[1]);
+
+    let start = 0;
+    const segments = [];
+
+    entries.forEach(([category, amount], index) => {
+      const percentage = amount / total * 100;
+      const color = colors[categories.indexOf(category)];
+      const end = index === entries.length - 1
+        ? 100 : start + percentage;
+
+      segments.push(
+        color + " " + start + "% " + end + "%"
+      );
+
+      start = end;
+
+      const row = document.createElement("div");
+      row.className = "chart-legend-row";
+
+      const dot = document.createElement("span");
+      dot.className = "chart-color";
+      dot.style.backgroundColor = color;
+
+      const name = text("span", category, "chart-name");
+
+      const value = text(
+        "strong",
+        money(amount) + " · " +
+        percentage.toFixed(1).replace(".", ",") + "%"
+      );
+
+      row.appendChild(dot);
+      row.appendChild(name);
+      row.appendChild(value);
+      legend.appendChild(row);
+    });
+
+    chart.style.background =
+      "conic-gradient(" + segments.join(", ") + ")";
+
+    $("analytics-chart-total").textContent = money(total);
+  }
+
   function renderAnalytics() {
     const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
 
@@ -214,6 +291,7 @@
 
     $("analytics-total").textContent = money(total);
     $("analytics-empty").hidden = selectedExpenses.length > 0;
+    renderAnalyticsChart(selectedExpenses, total);
   }
 
   function render() {
