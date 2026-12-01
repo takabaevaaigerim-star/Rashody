@@ -293,3 +293,43 @@ select:focus-visible {
     justify-content: space-between;
   }
 }
+
+
+/* ДЗ 4 — Шаг 1: аналитика расходов */
+
+.analytics-card {
+  border: 1px solid #d7e6dc;
+}
+
+.analytics-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 20px;
+  background: #e8f5ef;
+  border-radius: 12px;
+}
+
+.analytics-summary span {
+  color: #68757d;
+  font-size: 14px;
+}
+
+#analytics-total {
+  color: #19765c;
+  font-size: 32px;
+  overflow-wrap: anywhere;
+}
+
+#analytics-empty {
+  color: #68757d;
+  margin: 0;
+  font-size: 14px;
+}
+
+#analytics-month {
+  color: #263238;
+  background: white;
+  min-width: 0;
+}

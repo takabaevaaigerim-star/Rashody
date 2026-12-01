@@ -127,6 +127,42 @@
       <div id="category-totals"></div>
     </section>
 
+    <!-- ДЗ 4 — Шаг 1: аналитика расходов -->
+    <section class="card analytics-card">
+      <h2>Аналитика расходов</h2>
+
+      <label>
+        Выберите месяц
+        <select id="analytics-month">
+          <option value="01">Январь</option>
+          <option value="02">Февраль</option>
+          <option value="03">Март</option>
+          <option value="04">Апрель</option>
+          <option value="05">Май</option>
+          <option value="06">Июнь</option>
+          <option value="07">Июль</option>
+          <option value="08">Август</option>
+          <option value="09">Сентябрь</option>
+          <option value="10">Октябрь</option>
+          <option value="11">Ноябрь</option>
+          <option value="12">Декабрь</option>
+        </select>
+      </label>
+
+      <label style="margin-top: 16px;">
+        Выберите год
+        <select id="analytics-year"></select>
+      </label>
+
+      <div class="analytics-summary">
+        <span>Всего расходов за выбранный месяц</span>
+        <strong id="analytics-total">0 ₸</strong>
+        <p id="analytics-empty" hidden>
+          Нет расходов за этот месяц
+        </p>
+      </div>
+    </section>
+
     <section class="card">
       <h2>История расходов</h2>
       <div id="expense-list"></div>

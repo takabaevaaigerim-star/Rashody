@@ -200,6 +200,22 @@
       Math.round(percentage) + "% бюджета использовано";
   }
 
+  // ДЗ 4 — Шаг 1: аналитика расходов.
+  function renderAnalytics() {
+    const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
+
+    const selectedExpenses = expenses.filter(
+      (expense) => expense.date.slice(0, 7) === selectedMonth
+    );
+
+    const total = selectedExpenses.reduce(
+      (sum, expense) => sum + expense.amount, 0
+    );
+
+    $("analytics-total").textContent = money(total);
+    $("analytics-empty").hidden = selectedExpenses.length > 0;
+  }
+
   function render() {
     const totals = Object.fromEntries(
       categories.map((category) => [category, 0])
@@ -278,6 +294,7 @@
 
     renderBudget(total);
     renderCategoryDetails(totals);
+    renderAnalytics();
   }
 
   $("expense-form").addEventListener("submit", (event) => {
@@ -415,6 +432,34 @@
     && !Array.isArray(loadedLimits)
     ? loadedLimits : {};
 
+  const currentYear = new Date().getFullYear();
+
+  const savedYears = expenses
+    .map(expense => Number(expense.date.slice(0, 4)))
+    .filter(year => Number.isInteger(year)
+      && year >= 1 && year <= 9999);
+
+  const years = new Set(savedYears);
+
+  for (let year = currentYear - 10;
+       year <= currentYear + 5; year++) {
+    years.add(year);
+  }
+
+  [...years].sort((a, b) => b - a).forEach(year => {
+    const option = document.createElement("option");
+    option.value = String(year).padStart(4, "0");
+    option.textContent = String(year);
+    $("analytics-year").appendChild(option);
+  });
+
+  $("analytics-year").value = String(currentYear);
+  $("analytics-month").value = today().slice(5, 7);
+
+  $("analytics-year").addEventListener(
+    "change", renderAnalytics
+  );
+  $("analytics-month").addEventListener("change", renderAnalytics);
   $("date").value = today();
   updateBankField();
   renderLimitFields();
