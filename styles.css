@@ -528,3 +528,40 @@ select:focus-visible {
 #analytics-copy-status:empty {
   display: none;
 }
+
+.about-project {
+  line-height: 1.5;
+}
+
+.about-project a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #19765c;
+}
+
+.about-project figure {
+  margin: 16px 0 0;
+}
+
+.about-project img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.about-project figcaption,
+.site-footer {
+  color: #68757d;
+  font-size: 14px;
+}
+
+.about-project figcaption {
+  margin-top: 8px;
+}
+
+.site-footer {
+  padding: 0 16px 24px;
+  text-align: center;
+}
