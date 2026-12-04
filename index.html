@@ -133,38 +133,38 @@
         <button type="submit"
                 class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить бюджет</button>
       </form>
-      <div id="budget-result" hidden>
-        <div class="budget-line">
+      <div id="budget-result" class="mt-6 text-body" hidden>
+        <div class="budget-line my-4 flex justify-between gap-2">
           <span>Бюджет</span><strong id="budget-total">0 ₸</strong>
         </div>
-        <div class="budget-line">
+        <div class="budget-line my-4 flex justify-between gap-2">
           <span>Потрачено</span><strong id="budget-spent">0 ₸</strong>
         </div>
-        <div class="progress-track" id="budget-progress"
+        <div class="progress-track mt-4 h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container" id="budget-progress"
              role="progressbar" aria-label="Использовано бюджета"
              aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="progress-fill"></div>
+          <div id="progress-fill" class="h-full rounded-md3-medium bg-primary transition-[width] duration-200 ease-in-out [&.over-budget]:bg-error"></div>
         </div>
-        <p id="budget-percent"></p>
-        <div class="budget-line remaining">
+        <p id="budget-percent" class="mt-2 mb-4 text-label text-on-surface-variant"></p>
+        <div class="budget-line remaining my-4 flex justify-between gap-2 border-0 border-t border-solid border-secondary-container pt-4 text-title font-bold">
           <span id="remaining-label">Осталось</span>
-          <strong id="budget-remaining">0 ₸</strong>
+          <strong id="budget-remaining" class="text-right text-primary [&.over-budget]:text-error">0 ₸</strong>
         </div>
       </div>
     </section>
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
       <h2 class="mt-0 mb-4 text-title font-bold">Лимиты по категориям</h2>
-      <p class="section-hint">Установите лимиты на текущий месяц.</p>
+      <p class="mt-0 mb-4 text-body text-on-surface-variant">Установите лимиты на текущий месяц.</p>
       <form id="category-limit-form" class="grid gap-4">
         <div id="category-limit-fields" class="grid gap-4"></div>
         <p id="category-limit-error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
         <button type="submit"
                 class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить лимиты</button>
       </form>
-      <section class="category-budget-details">
-        <h3>Остатки по категориям</h3>
-        <div id="category-budget-list"></div>
+      <section class="category-budget-details mt-6">
+        <h3 class="mt-0 mb-4 text-title font-bold">Остатки по категориям</h3>
+        <div id="category-budget-list" class="grid gap-4"></div>
       </section>
     </section>
 

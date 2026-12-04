@@ -114,15 +114,16 @@
       const over = hasLimit && spent > limit;
 
       const card = document.createElement("div");
-      card.className = "category-budget-item";
+      card.className = "category-budget-item rounded-md3-medium border border-solid border-secondary-container bg-surface-container p-4 text-body [&.category-over-budget]:border-error [&.category-over-budget]:bg-error-container";
       if (over) card.classList.add("category-over-budget");
 
-      card.appendChild(text("h4", category));
+      card.appendChild(text("h4", category, "mt-0 mb-4 text-body font-bold"));
 
       function addLine(label, value) {
         const row = document.createElement("p");
+        row.className = "my-2 flex justify-between gap-2";
         row.appendChild(text("span", label));
-        row.appendChild(text("strong", value));
+        row.appendChild(text("strong", value, "text-right"));
         card.appendChild(row);
       }
 
@@ -133,7 +134,7 @@
       if (hasLimit) {
         const percentage = spent / limit * 100;
         const progress = document.createElement("div");
-        progress.className = "category-progress";
+        progress.className = "category-progress mt-4 h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container";
         progress.setAttribute("role", "progressbar");
         progress.setAttribute("aria-label", category);
         progress.setAttribute("aria-valuemin", "0");
@@ -144,7 +145,7 @@
         );
 
         const fill = document.createElement("div");
-        fill.className = "category-progress-fill";
+        fill.className = "category-progress-fill h-full rounded-md3-medium bg-primary transition-[width] duration-200 ease-in-out [&.over-budget]:bg-error";
         if (over) fill.classList.add("over-budget");
         fill.style.width = Math.min(100, percentage) + "%";
         progress.appendChild(fill);
@@ -153,14 +154,14 @@
         card.appendChild(text(
           "small",
           Math.round(percentage) + "% лимита использовано",
-          "category-progress-caption"
+          "category-progress-caption mt-2 block text-label text-on-surface-variant"
         ));
 
         if (over) {
           card.appendChild(text(
             "p",
             "Лимит превышен на " + money(spent - limit),
-            "category-warning"
+            "category-warning my-2 font-bold text-on-error-container"
           ));
         }
       }
