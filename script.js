@@ -214,16 +214,17 @@
     $("analytics-chart-empty").hidden = total > 0;
 
     if (total === 0) {
-      chart.style.background = "#e3ebe6";
+      chart.style.backgroundImage = "";
       $("analytics-chart-total").textContent = money(0);
       return;
     }
 
     const colors = [
-      "#19765c", "#e5b65c", "#7098d1",
-      "#e58b76", "#9276c5", "#56b8b0",
-      "#d68eb4", "#81965a", "#b28a68",
-      "#83919c"
+      "var(--color-chart-food)", "var(--color-chart-groceries)",
+      "var(--color-chart-cafes)", "var(--color-chart-transport)",
+      "var(--color-chart-home)", "var(--color-chart-clothes)",
+      "var(--color-chart-health)", "var(--color-chart-loans)",
+      "var(--color-chart-installments)", "var(--color-chart-other)"
     ];
 
     const totals = Object.fromEntries(
@@ -254,18 +255,19 @@
       start = end;
 
       const row = document.createElement("div");
-      row.className = "chart-legend-row";
+      row.className = "chart-legend-row flex items-center gap-2 border-0 border-b border-solid border-secondary-container py-2 text-body";
 
       const dot = document.createElement("span");
-      dot.className = "chart-color";
+      dot.className = "chart-color size-4 shrink-0 rounded-md3-extra-small";
       dot.style.backgroundColor = color;
 
-      const name = text("span", category, "chart-name");
+      const name = text("span", category, "chart-name min-w-0 flex-1 wrap-anywhere");
 
       const value = text(
         "strong",
         money(amount) + " · " +
-        percentage.toFixed(1).replace(".", ",") + "%"
+        percentage.toFixed(1).replace(".", ",") + "%",
+        "max-w-[60%] text-right text-label wrap-anywhere"
       );
 
       row.appendChild(dot);
@@ -274,7 +276,7 @@
       legend.appendChild(row);
     });
 
-    chart.style.background =
+    chart.style.backgroundImage =
       "conic-gradient(" + segments.join(", ") + ")";
 
     $("analytics-chart-total").textContent = money(total);
@@ -337,10 +339,10 @@
         ? amount / total * 100 : 0;
 
       const item = document.createElement("div");
-      item.className = "analytics-top-item";
+      item.className = "analytics-top-item rounded-md3-medium bg-surface-container p-4";
 
       const row = document.createElement("div");
-      row.className = "comparison-row";
+      row.className = "comparison-row mb-2 flex flex-wrap items-center justify-between gap-2 text-body wrap-anywhere";
 
       row.appendChild(text(
         "span", (index + 1) + ". " + category
@@ -350,10 +352,10 @@
       item.appendChild(row);
 
       const track = document.createElement("div");
-      track.className = "comparison-track";
+      track.className = "comparison-track h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container";
 
       const fill = document.createElement("div");
-      fill.className = "analytics-top-fill";
+      fill.className = "analytics-top-fill h-full rounded-md3-medium bg-primary transition-[width] duration-200 ease-in-out";
       fill.style.width = percentage + "%";
 
       track.appendChild(fill);
@@ -363,7 +365,7 @@
         "small",
         percentage.toFixed(1).replace(".", ",")
           + "% всех расходов",
-        "analytics-top-caption"
+        "analytics-top-caption mt-2 block text-label text-on-surface-variant"
       ));
 
       container.appendChild(item);
@@ -405,7 +407,7 @@
     const difference = total - previousTotal;
     const result = $("comparison-result");
 
-    result.className = "";
+    result.classList.remove("comparison-increase", "comparison-decrease");
 
     if (difference === 0) {
       result.textContent = total === 0
@@ -425,13 +427,13 @@
         "Расходы увеличились на "
         + money(difference) + percentage;
 
-      result.className = "comparison-increase";
+      result.classList.add("comparison-increase");
     } else {
       result.textContent =
         "Расходы уменьшились на "
         + money(Math.abs(difference)) + percentage;
 
-      result.className = "comparison-decrease";
+      result.classList.add("comparison-decrease");
     }
   }
 

@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" class="[&_*]:box-border">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -36,6 +36,16 @@
       --color-on-error: #ffffff;
       --color-error-container: #fce8e8;
       --color-on-error-container: #8c1d18;
+      --color-chart-food: #21694f;
+      --color-chart-groceries: #e3ae30;
+      --color-chart-cafes: #2278b5;
+      --color-chart-transport: #c34d36;
+      --color-chart-home: #7652aa;
+      --color-chart-clothes: #54b9b8;
+      --color-chart-health: #bc4b83;
+      --color-chart-loans: #7c922f;
+      --color-chart-installments: #8d522f;
+      --color-chart-other: #64748b;
 
       --font-app: Arial, sans-serif;
       --text-display: 2.25rem;
@@ -51,6 +61,7 @@
       --text-label--line-height: 1.25rem;
 
       --radius-md3-small: 8px;
+      --radius-md3-extra-small: 4px;
       --radius-md3-medium: 12px;
       --radius-md3-large: 16px;
       --radius-md3-extra-large: 28px;
@@ -59,7 +70,7 @@
   </style>
 </head>
 <body class="m-0 bg-background font-app text-on-background">
-  <main class="container">
+  <main class="container mx-auto w-full max-w-[800px] px-4 py-[30px] [@media(max-width:375px)]:px-[10px] [@media(max-width:375px)]:py-4">
     <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1">
       <h1 class="mt-0 mb-2 text-headline font-bold">Мои финансы</h1>
       <p class="m-0 text-body text-on-surface-variant max-[400px]:leading-body-compact">Управляйте расходами и контролируйте бюджет.</p>
@@ -205,10 +216,10 @@
         <select id="analytics-year" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary"></select>
       </label>
 
-      <div class="analytics-summary">
+      <div class="analytics-summary mt-6 flex flex-col gap-2 rounded-md3-medium bg-secondary-container p-4 text-on-secondary-container">
         <span>Всего расходов за выбранный месяц</span>
-        <strong id="analytics-total">0 ₸</strong>
-        <p id="analytics-empty" hidden>
+        <strong id="analytics-total" class="text-headline text-primary wrap-anywhere">0 ₸</strong>
+        <p id="analytics-empty" class="m-0 text-label text-on-surface-variant" hidden>
           Нет расходов за этот месяц
         </p>
       </div>
@@ -218,19 +229,19 @@
       <h2 class="mt-0 mb-4 text-title font-bold">Диаграмма расходов</h2>
 
       <div id="analytics-chart-content" hidden>
-        <div class="analytics-chart-wrap">
-          <div id="analytics-chart">
-            <div class="analytics-chart-center">
-              <strong id="analytics-chart-total">0 ₸</strong>
-              <small>Расходы</small>
+        <div class="analytics-chart-wrap flex justify-center py-4">
+          <div id="analytics-chart" class="grid aspect-square w-60 max-w-full place-items-center rounded-full bg-secondary-container [@media(max-width:375px)]:w-50">
+            <div class="analytics-chart-center flex size-[72%] flex-col items-center justify-center gap-2 rounded-full bg-surface p-2 text-center">
+              <strong id="analytics-chart-total" class="max-w-full text-title text-primary wrap-anywhere">0 ₸</strong>
+              <small class="text-label text-on-surface-variant">Расходы</small>
             </div>
           </div>
         </div>
 
-        <div id="analytics-chart-legend"></div>
+        <div id="analytics-chart-legend" class="mt-4 grid gap-2"></div>
       </div>
 
-      <p id="analytics-chart-empty">
+      <p id="analytics-chart-empty" class="mt-4 mb-0 text-body text-on-surface-variant">
         Нет расходов за выбранный месяц.
       </p>
     </section>
@@ -238,8 +249,8 @@
     <!-- ДЗ 4 — Шаг 3 -->
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
       <h2 class="mt-0 mb-4 text-title font-bold">Три самые затратные категории</h2>
-      <div id="analytics-top-list"></div>
-      <p id="analytics-top-empty" hidden>
+      <div id="analytics-top-list" class="grid gap-4"></div>
+      <p id="analytics-top-empty" class="mt-4 mb-0 text-body text-on-surface-variant" hidden>
         Нет расходов за выбранный месяц.
       </p>
     </section>
@@ -247,42 +258,42 @@
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
       <h2 class="mt-0 mb-4 text-title font-bold">Сравнение месяцев</h2>
 
-      <div class="comparison-row">
+      <div class="comparison-row my-2 flex flex-wrap items-center justify-between gap-2 text-body wrap-anywhere">
         <span id="comparison-previous-label"></span>
         <strong id="comparison-previous-total"></strong>
       </div>
-      <div class="comparison-track">
-        <div id="comparison-previous-bar"></div>
+      <div class="comparison-track mb-4 h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container">
+        <div id="comparison-previous-bar" class="h-full rounded-md3-medium bg-primary transition-[width] duration-200 ease-in-out"></div>
       </div>
 
-      <div class="comparison-row">
+      <div class="comparison-row my-2 flex flex-wrap items-center justify-between gap-2 text-body wrap-anywhere">
         <span id="comparison-current-label"></span>
         <strong id="comparison-current-total"></strong>
       </div>
-      <div class="comparison-track">
-        <div id="comparison-current-bar"></div>
+      <div class="comparison-track h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container">
+        <div id="comparison-current-bar" class="h-full rounded-md3-medium bg-primary/75 transition-[width] duration-200 ease-in-out"></div>
       </div>
 
-      <p id="comparison-result" role="status"></p>
+      <p id="comparison-result" class="mt-4 mb-0 rounded-md3-medium bg-surface-container p-4 text-body font-bold wrap-anywhere [&.comparison-increase]:bg-error-container [&.comparison-increase]:text-on-error-container [&.comparison-decrease]:bg-secondary-container [&.comparison-decrease]:text-primary" role="status"></p>
     </section>
 
     <!-- ДЗ 4 — Шаг 4 -->
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
       <h2 class="mt-0 mb-4 text-title font-bold">Финансовый отчёт</h2>
 
-      <p class="section-hint">
+      <p class="section-hint my-4 text-body text-on-surface-variant">
         Скопируйте отчёт за выбранный месяц,
         чтобы сохранить его или отправить.
       </p>
 
-      <pre id="analytics-report"></pre>
+      <pre id="analytics-report" class="my-4 rounded-md3-medium border border-solid border-secondary-container bg-surface-container p-4 font-app text-body whitespace-pre-wrap wrap-anywhere"></pre>
 
       <button id="analytics-copy-button" type="button"
               class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         Скопировать отчёт
       </button>
 
-      <p id="analytics-copy-status" role="status"></p>
+      <p id="analytics-copy-status" class="mt-2 mb-0 text-label text-primary empty:hidden" role="status"></p>
     </section>
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
