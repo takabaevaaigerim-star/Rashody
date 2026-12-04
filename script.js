@@ -82,6 +82,7 @@
     categories.forEach((category, index) => {
       const label = document.createElement("label");
       label.textContent = category + ", ₸";
+      label.className = "flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant";
 
       const input = document.createElement("input");
       input.type = "text";
@@ -89,6 +90,7 @@
       input.id = "category-limit-" + index;
       input.dataset.category = category;
       input.placeholder = "Лимит (необязательно)";
+      input.className = "min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary";
 
       const value = current[category];
       input.value = Number.isSafeInteger(value) && value > 0

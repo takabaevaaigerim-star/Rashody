@@ -17,74 +17,8 @@ h3 {
   font-size: 18px;
 }
 
-form,
-#category-limit-fields {
-  display: grid;
-  gap: 16px;
-}
-
-label {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  font-weight: 600;
-}
-
-input,
-select {
-  width: 100%;
-  min-height: 44px;
-  padding: 12px;
-  border: 1px solid #d8e0e5;
-  border-radius: 8px;
-  font-size: 16px;
-}
-
-form button,
-#analytics-copy-button {
-  min-height: 44px;
-  padding: 12px;
-  background: #19765c;
-  color: white;
-  border: none;
-  border-radius: 8px;
-  font-size: 16px;
-  cursor: pointer;
-}
-
-form button:hover,
-#analytics-copy-button:hover {
-  background: #125b46;
-}
-
-form button:focus-visible,
-#analytics-copy-button:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 2px solid #19765c;
-  outline-offset: 2px;
-}
-
-#error,
-#budget-error,
-#category-limit-error {
-  color: #c62828;
-  margin: 0;
-}
-
-#error:empty,
-#budget-error:empty,
-#category-limit-error:empty {
-  display: none;
-}
-
 [hidden] {
   display: none !important;
-}
-
-#bank-field {
-  display: grid;
-  gap: 16px;
 }
 
 #category-budget-list {
@@ -212,12 +146,6 @@ select:focus-visible {
   color: #68757d;
   margin: 0;
   font-size: 14px;
-}
-
-#analytics-month {
-  color: #263238;
-  background: white;
-  min-width: 0;
 }
 
 
@@ -397,11 +325,6 @@ select:focus-visible {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   color: #263238;
-}
-
-#analytics-copy-button {
-  width: 100%;
-  margin-top: 10px;
 }
 
 #analytics-copy-status {

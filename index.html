@@ -53,6 +53,7 @@
       --radius-md3-small: 8px;
       --radius-md3-medium: 12px;
       --radius-md3-large: 16px;
+      --radius-md3-extra-large: 28px;
       --shadow-elevation-1: 0 1px 2px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
     }
   </style>
@@ -66,13 +67,14 @@
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
       <h2 class="mt-0 mb-4 text-title font-bold">Добавить расход</h2>
-      <form id="expense-form">
-        <label>Сумма, ₸
+      <form id="expense-form" class="grid gap-4">
+        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Сумма, ₸
           <input id="amount" type="text"
+                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
                  inputmode="numeric" placeholder="Например: 5000">
         </label>
-        <label>Категория
-          <select id="category">
+        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Категория
+          <select id="category" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
             <option value="Еда">Еда (старые записи)</option>
             <option value="Продукты">Продукты</option>
             <option value="Кафе">Кафе и рестораны</option>
@@ -86,9 +88,9 @@
           </select>
         </label>
 
-        <div id="bank-field" hidden>
-          <label>Банк
-            <select id="bank">
+        <div id="bank-field" class="grid gap-4" hidden>
+          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Банк
+            <select id="bank" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
               <option value="Kaspi Bank">Kaspi Bank</option>
               <option value="Halyk Bank">Halyk Bank</option>
               <option value="Банк ЦентрКредит">Банк ЦентрКредит</option>
@@ -96,34 +98,40 @@
               <option value="Другой банк">Другой банк</option>
             </select>
           </label>
-          <label id="custom-bank-field" hidden>
+          <label id="custom-bank-field" class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant" hidden>
             Название банка
             <input id="custom-bank" type="text"
+                   class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
                    placeholder="Введите название банка">
           </label>
         </div>
 
-        <label>Дата
-          <input id="date" type="date">
+        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Дата
+          <input id="date" type="date"
+                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
         </label>
-        <label>Комментарий
+        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Комментарий
           <input id="comment" type="text"
+                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
                  placeholder="Необязательно">
         </label>
-        <p id="error" role="alert"></p>
-        <button type="submit">Добавить расход</button>
+        <p id="error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
+        <button type="submit"
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Добавить расход</button>
       </form>
     </section>
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
       <h2 class="mt-0 mb-4 text-title font-bold">Мой бюджет на месяц</h2>
-      <form id="budget-form">
-        <label>Установить бюджет, ₸
+      <form id="budget-form" class="grid gap-4">
+        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Установить бюджет, ₸
           <input id="budget-input" type="text"
+                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
                  inputmode="numeric" placeholder="Например: 150000">
         </label>
-        <p id="budget-error" role="alert"></p>
-        <button type="submit">Сохранить бюджет</button>
+        <p id="budget-error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
+        <button type="submit"
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить бюджет</button>
       </form>
       <div id="budget-result" hidden>
         <div class="budget-line">
@@ -148,10 +156,11 @@
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
       <h2 class="mt-0 mb-4 text-title font-bold">Лимиты по категориям</h2>
       <p class="section-hint">Установите лимиты на текущий месяц.</p>
-      <form id="category-limit-form">
-        <div id="category-limit-fields"></div>
-        <p id="category-limit-error" role="alert"></p>
-        <button type="submit">Сохранить лимиты</button>
+      <form id="category-limit-form" class="grid gap-4">
+        <div id="category-limit-fields" class="grid gap-4"></div>
+        <p id="category-limit-error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
+        <button type="submit"
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить лимиты</button>
       </form>
       <section class="category-budget-details">
         <h3>Остатки по категориям</h3>
@@ -173,9 +182,9 @@
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
       <h2 class="mt-0 mb-4 text-title font-bold">Аналитика расходов</h2>
 
-      <label>
+      <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">
         Выберите месяц
-        <select id="analytics-month">
+        <select id="analytics-month" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
           <option value="01">Январь</option>
           <option value="02">Февраль</option>
           <option value="03">Март</option>
@@ -191,9 +200,9 @@
         </select>
       </label>
 
-      <label style="margin-top: 16px;">
+      <label class="mt-4 flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">
         Выберите год
-        <select id="analytics-year"></select>
+        <select id="analytics-year" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary"></select>
       </label>
 
       <div class="analytics-summary">
@@ -268,7 +277,8 @@
 
       <pre id="analytics-report"></pre>
 
-      <button id="analytics-copy-button" type="button">
+      <button id="analytics-copy-button" type="button"
+              class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
         Скопировать отчёт
       </button>
 
