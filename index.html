@@ -20,14 +20,46 @@
     @import "tailwindcss/theme.css" layer(theme);
     @import "tailwindcss/utilities.css" layer(utilities);
 
-    @theme { }
+    @theme static {
+      --color-primary: #65558f;
+      --color-on-primary: #ffffff;
+      --color-secondary-container: #ece4fa;
+      --color-on-secondary-container: #211f26;
+      --color-background: #f9f6fc;
+      --color-on-background: #211f26;
+      --color-surface: #fffbfe;
+      --color-surface-container: #f3edf7;
+      --color-on-surface: #211f26;
+      --color-on-surface-variant: #49454f;
+      --color-outline: #79747e;
+      --color-error: #b42323;
+      --color-on-error: #ffffff;
+      --color-error-container: #fce8e8;
+      --color-on-error-container: #8c1d18;
+
+      --font-app: Arial, sans-serif;
+      --text-display: 2.25rem;
+      --text-display--line-height: 2.75rem;
+      --text-headline: 2rem;
+      --text-headline--line-height: 2.5rem;
+      --text-title: 1.25rem;
+      --text-title--line-height: 1.75rem;
+      --text-body: 1rem;
+      --text-body--line-height: 1.5rem;
+      --leading-body-compact: 1.375rem;
+      --text-label: 0.875rem;
+      --text-label--line-height: 1.25rem;
+
+      --radius-md3-large: 16px;
+      --shadow-elevation-1: 0 1px 2px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
+    }
   </style>
 </head>
-<body>
+<body class="m-0 bg-background font-app text-on-background">
   <main class="container">
-    <header>
-      <h1>Мои финансы</h1>
-      <p>Управляйте расходами и контролируйте бюджет.</p>
+    <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1">
+      <h1 class="mt-0 mb-2 text-headline font-bold">Мои финансы</h1>
+      <p class="m-0 text-body text-on-surface-variant max-[400px]:leading-body-compact">Управляйте расходами и контролируйте бюджет.</p>
     </header>
 
     <section class="card">

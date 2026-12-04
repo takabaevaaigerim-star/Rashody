@@ -3,29 +3,12 @@
   box-sizing: border-box;
 }
 
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f6f8;
-  color: #263238;
-}
-
 .container {
   max-width: 800px;
   margin: auto;
   padding: 30px 16px;
 }
 
-header {
-  margin-bottom: 25px;
-}
-
-h1 {
-  font-size: 30px;
-  margin-bottom: 8px;
-}
-
-header p,
 .section-hint {
   color: #68757d;
 }
