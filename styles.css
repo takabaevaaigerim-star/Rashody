@@ -13,19 +13,6 @@
   color: #68757d;
 }
 
-.card {
-  background: white;
-  padding: 24px;
-  border-radius: 14px;
-  margin-bottom: 20px;
-  box-shadow: 0 3px 15px rgba(0,0,0,0.05);
-}
-
-h2 {
-  margin-top: 0;
-  font-size: 20px;
-}
-
 h3 {
   font-size: 18px;
 }
@@ -53,7 +40,8 @@ select {
   font-size: 16px;
 }
 
-button {
+form button,
+#analytics-copy-button {
   min-height: 44px;
   padding: 12px;
   background: #19765c;
@@ -64,11 +52,13 @@ button {
   cursor: pointer;
 }
 
-button:hover {
+form button:hover,
+#analytics-copy-button:hover {
   background: #125b46;
 }
 
-button:focus-visible,
+form button:focus-visible,
+#analytics-copy-button:focus-visible,
 input:focus-visible,
 select:focus-visible {
   outline: 2px solid #19765c;
@@ -97,82 +87,16 @@ select:focus-visible {
   gap: 16px;
 }
 
-.summary {
-  background: #e8f5ef;
-}
-
-#monthly-total {
-  font-size: 32px;
-  font-weight: bold;
-  color: #19765c;
-  margin-bottom: 0;
-}
-
-#category-totals,
 #category-budget-list {
   display: grid;
   gap: 12px;
 }
 
-#category-totals p,
 .category-budget-item p {
   display: flex;
   justify-content: space-between;
   gap: 12px;
   margin: 8px 0;
-}
-
-#category-totals strong {
-  color: #19765c;
-}
-
-.expense {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 15px 0;
-  border-bottom: 1px solid #e5eaed;
-}
-
-.expense-info {
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.expense-right {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  justify-content: flex-end;
-}
-
-.expense-amount {
-  font-weight: bold;
-  white-space: nowrap;
-}
-
-.expense small {
-  color: #68757d;
-}
-
-.delete-button {
-  background: #fff0f0;
-  color: #b42323;
-  border: 1px solid #f1c4c4;
-  padding: 10px 14px;
-}
-
-.delete-button:hover {
-  background: #fbdada;
-}
-
-.budget-card {
-  border: 1px solid #d7e6dc;
 }
 
 #budget-result,
@@ -254,35 +178,14 @@ select:focus-visible {
   font-weight: bold;
 }
 
-#empty-message {
-  color: #68757d;
-}
-
 @media (max-width: 375px) {
   .container {
     padding: 16px 10px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  .expense {
-    flex-wrap: wrap;
-  }
-
-  .expense-right {
-    width: 100%;
-    justify-content: space-between;
   }
 }
 
 
 /* ДЗ 4 — Шаг 1: аналитика расходов */
-
-.analytics-card {
-  border: 1px solid #d7e6dc;
-}
 
 .analytics-summary {
   display: flex;
@@ -510,41 +413,4 @@ select:focus-visible {
 
 #analytics-copy-status:empty {
   display: none;
-}
-
-.about-project {
-  line-height: 1.5;
-}
-
-.about-project a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: #19765c;
-}
-
-.about-project figure {
-  margin: 16px 0 0;
-}
-
-.about-project img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-  border-radius: 12px;
-}
-
-.about-project figcaption,
-.site-footer {
-  color: #68757d;
-  font-size: 14px;
-}
-
-.about-project figcaption {
-  margin-top: 8px;
-}
-
-.site-footer {
-  padding: 0 16px 24px;
-  text-align: center;
 }

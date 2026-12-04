@@ -581,10 +581,10 @@
       }
 
       const row = document.createElement("div");
-      row.className = "expense";
+      row.className = "flex items-center justify-between gap-2 rounded-md3-medium bg-surface-container px-4 py-2 [@media(max-width:375px)]:flex-wrap";
 
       const info = document.createElement("div");
-      info.className = "expense-info";
+      info.className = "flex min-w-0 flex-col gap-2 wrap-anywhere text-body";
       info.appendChild(text("strong", expense.category));
 
       const details = [
@@ -593,17 +593,17 @@
         expense.comment || ""
       ].filter(Boolean).join(" · ");
 
-      info.appendChild(text("small", details));
+      info.appendChild(text("small", details, "text-label text-on-surface-variant"));
 
       const right = document.createElement("div");
-      right.className = "expense-right";
+      right.className = "flex flex-wrap items-center justify-end gap-2 [@media(max-width:375px)]:w-full [@media(max-width:375px)]:justify-between";
       right.appendChild(
-        text("span", money(expense.amount), "expense-amount")
+        text("span", money(expense.amount), "whitespace-nowrap text-body font-bold")
       );
 
       const button = document.createElement("button");
       button.type = "button";
-      button.className = "delete-button";
+      button.className = "min-h-11 min-w-11 cursor-pointer rounded-md3-small border-0 bg-error-container px-4 py-2 font-app text-body text-on-error-container hover:bg-error hover:text-on-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error";
       button.textContent = "Удалить";
 
       button.addEventListener("click", () => {
@@ -636,8 +636,9 @@
 
     categories.forEach((category) => {
       const row = document.createElement("p");
+      row.className = "m-0 flex justify-between gap-2 rounded-md3-medium bg-surface-container px-4 py-2 text-body";
       row.appendChild(text("span", category));
-      row.appendChild(text("strong", money(totals[category])));
+      row.appendChild(text("strong", money(totals[category]), "text-right text-primary"));
       totalsBox.appendChild(row);
     });
 
