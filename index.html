@@ -146,10 +146,10 @@
       </form>
       <div id="budget-result" class="mt-6 text-body" hidden>
         <div class="budget-line my-4 flex justify-between gap-2">
-          <span>Бюджет</span><strong id="budget-total">0 ₸</strong>
+          <span>Бюджет</span><strong id="budget-total" class="text-right wrap-anywhere">0 ₸</strong>
         </div>
         <div class="budget-line my-4 flex justify-between gap-2">
-          <span>Потрачено</span><strong id="budget-spent">0 ₸</strong>
+          <span>Потрачено</span><strong id="budget-spent" class="text-right wrap-anywhere">0 ₸</strong>
         </div>
         <div class="progress-track mt-4 h-3 w-full overflow-hidden rounded-md3-medium bg-secondary-container" id="budget-progress"
              role="progressbar" aria-label="Использовано бюджета"
@@ -159,7 +159,7 @@
         <p id="budget-percent" class="mt-2 mb-4 text-label text-on-surface-variant"></p>
         <div class="budget-line remaining my-4 flex justify-between gap-2 border-0 border-t border-solid border-secondary-container pt-4 text-title font-bold">
           <span id="remaining-label">Осталось</span>
-          <strong id="budget-remaining" class="text-right text-primary [&.over-budget]:text-error">0 ₸</strong>
+          <strong id="budget-remaining" class="text-right text-primary wrap-anywhere [&.over-budget]:text-error">0 ₸</strong>
         </div>
       </div>
     </section>
@@ -181,7 +181,7 @@
 
     <section class="mb-6 rounded-md3-large bg-secondary-container p-6 text-on-secondary-container shadow-elevation-1 [@media(max-width:375px)]:p-4">
       <h2 class="mt-0 mb-4 text-title font-bold">Итого за текущий месяц</h2>
-      <p id="monthly-total" class="mt-6 mb-0 text-headline font-bold text-primary">0 ₸</p>
+      <p id="monthly-total" class="mt-6 mb-0 text-title font-bold text-primary wrap-anywhere sm:text-headline">0 ₸</p>
     </section>
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
@@ -218,7 +218,7 @@
 
       <div class="analytics-summary mt-6 flex flex-col gap-2 rounded-md3-medium bg-secondary-container p-4 text-on-secondary-container">
         <span>Всего расходов за выбранный месяц</span>
-        <strong id="analytics-total" class="text-headline text-primary wrap-anywhere">0 ₸</strong>
+        <strong id="analytics-total" class="text-title text-primary wrap-anywhere sm:text-headline">0 ₸</strong>
         <p id="analytics-empty" class="m-0 text-label text-on-surface-variant" hidden>
           Нет расходов за этот месяц
         </p>

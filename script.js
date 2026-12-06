@@ -32,6 +32,10 @@
     return Math.round(value).toLocaleString("ru-RU") + " ₸";
   }
 
+  function displayMoney(value) {
+    return money(value).replace(/\s/g, " ").replace(/ ₸$/, "\u00a0₸");
+  }
+
   function parseAmount(raw) {
     const text = String(raw).replace(/\s/g, "");
     if (!/^\d+$/.test(text)) return null;
@@ -123,13 +127,13 @@
         const row = document.createElement("p");
         row.className = "my-2 flex justify-between gap-2";
         row.appendChild(text("span", label));
-        row.appendChild(text("strong", value, "text-right"));
+        row.appendChild(text("strong", value, "text-right wrap-anywhere"));
         card.appendChild(row);
       }
 
-      addLine("Лимит", hasLimit ? money(limit) : "Не установлен");
-      addLine("Потрачено", money(spent));
-      addLine("Осталось", hasLimit ? money(limit - spent) : "—");
+      addLine("Лимит", hasLimit ? displayMoney(limit) : "Не установлен");
+      addLine("Потрачено", displayMoney(spent));
+      addLine("Осталось", hasLimit ? displayMoney(limit - spent) : "—");
 
       if (hasLimit) {
         const percentage = spent / limit * 100;
@@ -160,7 +164,7 @@
         if (over) {
           card.appendChild(text(
             "p",
-            "Лимит превышен на " + money(spent - limit),
+            "Лимит превышен на " + displayMoney(spent - limit),
             "category-warning my-2 font-bold text-on-error-container"
           ));
         }
@@ -184,12 +188,12 @@
     const percentage = total / budget * 100;
     const over = remaining < 0;
 
-    $("budget-total").textContent = money(budget);
-    $("budget-spent").textContent = money(total);
+    $("budget-total").textContent = displayMoney(budget);
+    $("budget-spent").textContent = displayMoney(total);
     $("remaining-label").textContent =
       over ? "Превышение бюджета" : "Осталось";
     $("budget-remaining").textContent =
-      money(Math.abs(remaining));
+      displayMoney(Math.abs(remaining));
     $("budget-remaining").classList.toggle("over-budget", over);
     $("progress-fill").classList.toggle("over-budget", over);
     $("progress-fill").style.width =
@@ -215,7 +219,7 @@
 
     if (total === 0) {
       chart.style.backgroundImage = "";
-      $("analytics-chart-total").textContent = money(0);
+      $("analytics-chart-total").textContent = displayMoney(0);
       return;
     }
 
@@ -265,7 +269,7 @@
 
       const value = text(
         "strong",
-        money(amount) + " · " +
+        displayMoney(amount) + " · " +
         percentage.toFixed(1).replace(".", ",") + "%",
         "max-w-[60%] text-right text-label wrap-anywhere"
       );
@@ -279,7 +283,7 @@
     chart.style.backgroundImage =
       "conic-gradient(" + segments.join(", ") + ")";
 
-    $("analytics-chart-total").textContent = money(total);
+    $("analytics-chart-total").textContent = displayMoney(total);
   }
 
   // ДЗ 4 — Шаг 3: топ-3 и сравнение месяцев.
@@ -348,7 +352,7 @@
         "span", (index + 1) + ". " + category
       ));
 
-      row.appendChild(text("strong", money(amount)));
+      row.appendChild(text("strong", displayMoney(amount)));
       item.appendChild(row);
 
       const track = document.createElement("div");
@@ -391,10 +395,10 @@
       analyticsMonthLabel(selectedMonth);
 
     $("comparison-previous-total").textContent =
-      money(previousTotal);
+      displayMoney(previousTotal);
 
     $("comparison-current-total").textContent =
-      money(total);
+      displayMoney(total);
 
     const maximum = Math.max(previousTotal, total, 1);
 
@@ -425,13 +429,13 @@
     if (difference > 0) {
       result.textContent =
         "Расходы увеличились на "
-        + money(difference) + percentage;
+        + displayMoney(difference) + percentage;
 
       result.classList.add("comparison-increase");
     } else {
       result.textContent =
         "Расходы уменьшились на "
-        + money(Math.abs(difference)) + percentage;
+        + displayMoney(Math.abs(difference)) + percentage;
 
       result.classList.add("comparison-decrease");
     }
@@ -562,7 +566,7 @@
       (sum, expense) => sum + expense.amount, 0
     );
 
-    $("analytics-total").textContent = money(total);
+    $("analytics-total").textContent = displayMoney(total);
     $("analytics-empty").hidden = selectedExpenses.length > 0;
     renderAnalyticsChart(selectedExpenses, total);
     renderAnalyticsTop(selectedExpenses, total);
@@ -601,9 +605,9 @@
       info.appendChild(text("small", details, "text-label text-on-surface-variant"));
 
       const right = document.createElement("div");
-      right.className = "flex flex-wrap items-center justify-end gap-2 [@media(max-width:375px)]:w-full [@media(max-width:375px)]:justify-between";
+      right.className = "flex min-w-0 flex-wrap items-center justify-end gap-2 [@media(max-width:375px)]:w-full [@media(max-width:375px)]:justify-between";
       right.appendChild(
-        text("span", money(expense.amount), "whitespace-nowrap text-body font-bold")
+        text("span", displayMoney(expense.amount), "text-body font-bold wrap-anywhere")
       );
 
       const button = document.createElement("button");
@@ -633,7 +637,7 @@
       list.appendChild(row);
     });
 
-    $("monthly-total").textContent = money(total);
+    $("monthly-total").textContent = displayMoney(total);
     $("empty-message").hidden = expenses.length > 0;
 
     const totalsBox = $("category-totals");
@@ -643,7 +647,7 @@
       const row = document.createElement("p");
       row.className = "m-0 flex justify-between gap-2 rounded-md3-medium bg-surface-container px-4 py-2 text-body";
       row.appendChild(text("span", category));
-      row.appendChild(text("strong", money(totals[category]), "text-right text-primary"));
+      row.appendChild(text("strong", displayMoney(totals[category]), "text-right text-primary wrap-anywhere"));
       totalsBox.appendChild(row);
     });
 
