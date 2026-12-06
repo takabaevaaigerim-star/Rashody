@@ -70,8 +70,8 @@
   </style>
 </head>
 <body class="m-0 bg-background font-app text-on-background">
-  <main class="container mx-auto w-full max-w-[800px] px-4 py-[30px] [@media(max-width:375px)]:px-[10px] [@media(max-width:375px)]:py-4">
-    <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1">
+  <main class="container mx-auto w-full max-w-[800px] px-4 py-[30px] [@media(max-width:375px)]:px-[10px] [@media(max-width:375px)]:py-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:[&>*]:mb-0">
+    <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1 md:col-span-2">
       <h1 class="mt-0 mb-2 text-headline font-bold">Мои финансы</h1>
       <p class="m-0 text-body text-on-surface-variant max-[400px]:leading-body-compact">Управляйте расходами и контролируйте бюджет.</p>
     </header>
@@ -164,7 +164,7 @@
       </div>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Лимиты по категориям</h2>
       <p class="mt-0 mb-4 text-body text-on-surface-variant">Установите лимиты на текущий месяц.</p>
       <form id="category-limit-form" class="grid gap-4">
@@ -278,7 +278,7 @@
     </section>
 
     <!-- ДЗ 4 — Шаг 4 -->
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container md:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Финансовый отчёт</h2>
 
       <p class="section-hint my-4 text-body text-on-surface-variant">
@@ -296,7 +296,7 @@
       <p id="analytics-copy-status" class="mt-2 mb-0 text-label text-primary empty:hidden" role="status"></p>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">История расходов</h2>
       <div id="expense-list" class="grid gap-2"></div>
       <p id="empty-message" class="mb-0 text-body text-on-surface-variant">Пока нет расходов.</p>
