@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "rashody-pwa-v3";
+const CACHE_NAME = "rashody-pwa-v4";
 const TAILWIND_URL = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4";
 
 const FILES = [
@@ -9,8 +9,7 @@ const FILES = [
   "./script.js",
   "./manifest.webmanifest",
   "./icons/icon-192.png",
-  "./icons/icon-512.png",
-  "./images/screenshot.png"
+  "./icons/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
