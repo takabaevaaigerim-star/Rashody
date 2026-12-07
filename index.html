@@ -70,15 +70,15 @@
   </style>
 </head>
 <body class="m-0 bg-background font-app text-on-background">
-  <main class="container mx-auto w-full max-w-[800px] px-4 py-[30px] [@media(max-width:375px)]:px-[10px] [@media(max-width:375px)]:py-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:[&>*]:mb-0">
-    <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1 md:col-span-2">
+  <main class="mx-auto w-full max-w-[800px] px-4 py-[30px] [@media(max-width:375px)]:px-[10px] [@media(max-width:375px)]:py-4 md:grid md:grid-cols-2 md:items-start md:gap-6 md:[&>*]:mb-0 lg:max-w-[1120px] xl:max-w-[1200px] xl:grid-cols-6">
+    <header class="mb-6 rounded-md3-large bg-secondary-container px-4 py-2 text-on-secondary-container shadow-elevation-1 md:col-span-full">
       <h1 class="mt-0 mb-2 text-headline font-bold">Мои финансы</h1>
       <p class="m-0 text-body text-on-surface-variant max-[400px]:leading-body-compact">Управляйте расходами и контролируйте бюджет.</p>
     </header>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 xl:col-span-3">
       <h2 class="mt-0 mb-4 text-title font-bold">Добавить расход</h2>
-      <form id="expense-form" class="grid gap-4">
+      <form id="expense-form" class="grid gap-4 lg:grid-cols-2">
         <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Сумма, ₸
           <input id="amount" type="text"
                  class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
@@ -99,7 +99,7 @@
           </select>
         </label>
 
-        <div id="bank-field" class="grid gap-4" hidden>
+        <div id="bank-field" class="grid gap-4 lg:col-span-full lg:grid-cols-2" hidden>
           <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Банк
             <select id="bank" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
               <option value="Kaspi Bank">Kaspi Bank</option>
@@ -126,15 +126,15 @@
                  class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
                  placeholder="Необязательно">
         </label>
-        <p id="error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
+        <p id="error" class="m-0 text-body text-error empty:hidden lg:col-span-full" role="alert"></p>
         <button type="submit"
-                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Добавить расход</button>
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:col-span-full lg:justify-self-start">Добавить расход</button>
       </form>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container xl:col-span-3">
       <h2 class="mt-0 mb-4 text-title font-bold">Мой бюджет на месяц</h2>
-      <form id="budget-form" class="grid gap-4">
+      <form id="budget-form" class="grid gap-4 lg:max-w-sm">
         <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Установить бюджет, ₸
           <input id="budget-input" type="text"
                  class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
@@ -142,7 +142,7 @@
         </label>
         <p id="budget-error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
         <button type="submit"
-                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить бюджет</button>
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:justify-self-start">Сохранить бюджет</button>
       </form>
       <div id="budget-result" class="mt-6 text-body" hidden>
         <div class="budget-line my-4 flex justify-between gap-2">
@@ -164,33 +164,33 @@
       </div>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-2">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-full">
       <h2 class="mt-0 mb-4 text-title font-bold">Лимиты по категориям</h2>
       <p class="mt-0 mb-4 text-body text-on-surface-variant">Установите лимиты на текущий месяц.</p>
       <form id="category-limit-form" class="grid gap-4">
-        <div id="category-limit-fields" class="grid gap-4"></div>
+        <div id="category-limit-fields" class="grid gap-4 lg:grid-cols-4 xl:grid-cols-5"></div>
         <p id="category-limit-error" class="m-0 text-body text-error empty:hidden" role="alert"></p>
         <button type="submit"
-                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">Сохранить лимиты</button>
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:justify-self-start">Сохранить лимиты</button>
       </form>
       <section class="category-budget-details mt-6">
         <h3 class="mt-0 mb-4 text-title font-bold">Остатки по категориям</h3>
-        <div id="category-budget-list" class="grid gap-4"></div>
+        <div id="category-budget-list" class="grid gap-4 lg:grid-cols-2 xl:grid-cols-3"></div>
       </section>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-secondary-container p-6 text-on-secondary-container shadow-elevation-1 [@media(max-width:375px)]:p-4">
+    <section class="mb-6 rounded-md3-large bg-secondary-container p-6 text-on-secondary-container shadow-elevation-1 [@media(max-width:375px)]:p-4 xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Итого за текущий месяц</h2>
       <p id="monthly-total" class="mt-6 mb-0 text-title font-bold text-primary wrap-anywhere sm:text-headline">0 ₸</p>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Расходы по категориям</h2>
       <div id="category-totals" class="grid gap-2"></div>
     </section>
 
     <!-- ДЗ 4 — Шаг 1: аналитика расходов -->
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Аналитика расходов</h2>
 
       <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">
@@ -225,7 +225,7 @@
       </div>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Диаграмма расходов</h2>
 
       <div id="analytics-chart-content" hidden>
@@ -247,7 +247,7 @@
     </section>
 
     <!-- ДЗ 4 — Шаг 3 -->
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Три самые затратные категории</h2>
       <div id="analytics-top-list" class="grid gap-4"></div>
       <p id="analytics-top-empty" class="mt-4 mb-0 text-body text-on-surface-variant" hidden>
@@ -255,7 +255,7 @@
       </p>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container xl:col-span-2">
       <h2 class="mt-0 mb-4 text-title font-bold">Сравнение месяцев</h2>
 
       <div class="comparison-row my-2 flex flex-wrap items-center justify-between gap-2 text-body wrap-anywhere">
@@ -278,7 +278,7 @@
     </section>
 
     <!-- ДЗ 4 — Шаг 4 -->
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container md:col-span-2">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container md:col-span-full">
       <h2 class="mt-0 mb-4 text-title font-bold">Финансовый отчёт</h2>
 
       <p class="section-hint my-4 text-body text-on-surface-variant">
@@ -289,14 +289,14 @@
       <pre id="analytics-report" class="my-4 rounded-md3-medium border border-solid border-secondary-container bg-surface-container p-4 font-app text-body whitespace-pre-wrap wrap-anywhere"></pre>
 
       <button id="analytics-copy-button" type="button"
-              class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+              class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-auto">
         Скопировать отчёт
       </button>
 
       <p id="analytics-copy-status" class="mt-2 mb-0 text-label text-primary empty:hidden" role="status"></p>
     </section>
 
-    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-2">
+    <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-full">
       <h2 class="mt-0 mb-4 text-title font-bold">История расходов</h2>
       <div id="expense-list" class="grid gap-2"></div>
       <p id="empty-message" class="mb-0 text-body text-on-surface-variant">Пока нет расходов.</p>
