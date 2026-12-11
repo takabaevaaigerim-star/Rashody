@@ -1,7 +1,9 @@
 
+// Загружает сохранённые данные и запускает приложение.
 (function () {
   "use strict";
 
+  // Находит элемент страницы по его идентификатору.
   const $ = (id) => document.getElementById(id);
 
   const STORAGE_KEY = "rashody-expenses-v1";
@@ -42,6 +44,7 @@
     $("daily-tip").textContent = "Совет дня. " + tips[tipIndex];
   }
 
+  // Возвращает текущую местную дату в формате ГГГГ-ММ-ДД.
   function today() {
     const now = new Date();
     return new Date(
@@ -49,18 +52,22 @@
     ).toISOString().slice(0, 10);
   }
 
+  // Возвращает текущий месяц в формате ГГГГ-ММ.
   function month() {
     return today().slice(0, 7);
   }
 
+  // Форматирует сумму в целых тенге с разделителями тысяч.
   function money(value) {
     return Math.round(value).toLocaleString("ru-RU") + " ₸";
   }
 
+  // Форматирует сумму для экрана и удерживает знак тенге рядом с числом.
   function displayMoney(value) {
     return money(value).replace(/\s/g, " ").replace(/ ₸$/, "\u00a0₸");
   }
 
+  // Преобразует ввод в положительное целое число или возвращает null.
   function parseAmount(raw) {
     const text = String(raw).replace(/\s/g, "");
     if (!/^\d+$/.test(text)) return null;
@@ -69,6 +76,7 @@
       ? number : null;
   }
 
+  // Читает данные из localStorage и возвращает запасное значение при ошибке или отсутствии данных.
   function readJSON(key, fallback) {
     try {
       const data = JSON.parse(localStorage.getItem(key));
@@ -78,6 +86,7 @@
     }
   }
 
+  // Сохраняет данные в localStorage и сообщает, удалось ли это.
   function saveJSON(key, value) {
     try {
       localStorage.setItem(key, JSON.stringify(value));
@@ -87,6 +96,7 @@
     }
   }
 
+  // Создаёт HTML-элемент с текстом и при необходимости задаёт ему класс.
   function text(tag, value, className) {
     const el = document.createElement(tag);
     el.textContent = value;
@@ -94,6 +104,7 @@
     return el;
   }
 
+  // Показывает поля выбора и ввода банка в зависимости от категории и выбранного банка.
   function updateBankField() {
     const needsBank = ["Кредиты", "Рассрочки"]
       .includes($("category").value);
@@ -102,12 +113,14 @@
       !needsBank || $("bank").value !== "Другой банк";
   }
 
+  // Выводит поля лимитов по категориям на текущий месяц.
   function renderLimitFields() {
     const container = $("category-limit-fields");
     container.replaceChildren();
 
     const current = limits[month()] || {};
 
+    // Создаёт поле для лимита одной категории и подставляет сохранённое значение.
     categories.forEach((category, index) => {
       const label = document.createElement("label");
       label.textContent = category + ", ₸";
@@ -130,12 +143,14 @@
     });
   }
 
+  // Показывает траты по категориям и степень использования их лимитов.
   function renderCategoryDetails(totals) {
     const container = $("category-budget-list");
     container.replaceChildren();
 
     const current = limits[month()] || {};
 
+    // Создаёт карточку категории с суммами и, при заданном лимите, индикатором.
     categories.forEach((category) => {
       const spent = totals[category] || 0;
       const limit = current[category];
@@ -148,6 +163,7 @@
 
       card.appendChild(text("h4", category, "mt-0 mb-4 text-body font-bold"));
 
+      // Добавляет в карточку строку с подписью и значением.
       function addLine(label, value) {
         const row = document.createElement("p");
         row.className = "my-2 flex justify-between gap-2";
@@ -199,6 +215,7 @@
     });
   }
 
+  // Показывает траты, остаток или перерасход и долю использованного бюджета.
   function renderBudget(total) {
     const budget = budgets[month()];
 
@@ -233,6 +250,7 @@
 
   // ДЗ 4 — Шаг 1: аналитика расходов.
   // ДЗ 4 — Шаг 2: круговая диаграмма.
+  // Строит круговую диаграмму расходов по категориям и добавляет легенду.
   function renderAnalyticsChart(selectedExpenses, total) {
     const chart = $("analytics-chart");
     const legend = $("analytics-chart-legend");
@@ -257,20 +275,25 @@
     ];
 
     const totals = Object.fromEntries(
+      // Задаёт нулевую сумму для каждой категории.
       categories.map(category => [category, 0])
     );
 
+    // Прибавляет расход к сумме его категории.
     selectedExpenses.forEach(expense => {
       totals[expense.category] += expense.amount;
     });
 
     const entries = Object.entries(totals)
+      // Оставляет категории с положительной суммой расходов.
       .filter(([category, amount]) => amount > 0)
+      // Сравнивает суммы для сортировки категорий от большей к меньшей.
       .sort((a, b) => b[1] - a[1]);
 
     let start = 0;
     const segments = [];
 
+    // Добавляет сектор диаграммы и строку легенды для категории.
     entries.forEach(([category, amount], index) => {
       const percentage = amount / total * 100;
       const color = colors[categories.indexOf(category)];
@@ -313,6 +336,7 @@
 
   // ДЗ 4 — Шаг 3: топ-3 и сравнение месяцев.
 
+  // Возвращает русское название месяца и год для подписи.
   function analyticsMonthLabel(value) {
     const parts = value.split("-");
     const names = [
@@ -326,6 +350,7 @@
       + " " + parts[0];
   }
 
+  // Возвращает предыдущий месяц в формате ГГГГ-ММ.
   function analyticsPreviousMonth(value) {
     const parts = value.split("-");
     let year = Number(parts[0]);
@@ -340,21 +365,27 @@
       + "-" + String(selected).padStart(2, "0");
   }
 
+  // Выбирает три категории с наибольшими расходами.
   function analyticsTopCategories(selectedExpenses) {
     const totals = Object.fromEntries(
+      // Задаёт нулевую сумму для каждой категории.
       categories.map(category => [category, 0])
     );
 
+    // Прибавляет расход к сумме его категории.
     selectedExpenses.forEach(expense => {
       totals[expense.category] += expense.amount;
     });
 
     return Object.entries(totals)
+      // Оставляет категории с положительной суммой расходов.
       .filter(([category, amount]) => amount > 0)
+      // Сравнивает суммы для сортировки категорий от большей к меньшей.
       .sort((a, b) => b[1] - a[1])
       .slice(0, 3);
   }
 
+  // Показывает три крупнейшие категории и их доли от всех расходов месяца.
   function renderAnalyticsTop(selectedExpenses, total) {
     const container = $("analytics-top-list");
     container.replaceChildren();
@@ -363,6 +394,7 @@
 
     $("analytics-top-empty").hidden = top.length > 0;
 
+    // Добавляет позицию категории с суммой и долей расходов.
     top.forEach(([category, amount], index) => {
       const percentage = total > 0
         ? amount / total * 100 : 0;
@@ -401,14 +433,17 @@
     });
   }
 
+  // Показывает разницу между расходами выбранного и предыдущего месяцев.
   function renderAnalyticsComparison(selectedMonth, total) {
     const previousMonth =
       analyticsPreviousMonth(selectedMonth);
 
     const previousTotal = expenses
+      // Оставляет расходы за предыдущий месяц.
       .filter(expense =>
         expense.date.slice(0, 7) === previousMonth
       )
+      // Прибавляет очередной расход к итогу за предыдущий месяц.
       .reduce((sum, expense) =>
         sum + expense.amount, 0
       );
@@ -468,6 +503,7 @@
 
   // ДЗ 4 — Шаг 4: копирование отчёта.
 
+  // Готовит текст отчёта по расходам за выбранный месяц.
   function renderAnalyticsReport(
     selectedMonth, selectedExpenses, total
   ) {
@@ -477,9 +513,11 @@
       analyticsPreviousMonth(selectedMonth);
 
     const previousTotal = expenses
+      // Оставляет расходы за предыдущий месяц.
       .filter(expense =>
         expense.date.slice(0, 7) === previousMonth
       )
+      // Прибавляет очередной расход к итогу за предыдущий месяц.
       .reduce((sum, expense) =>
         sum + expense.amount, 0
       );
@@ -496,6 +534,7 @@
     if (top.length === 0) {
       lines.push("Нет расходов за этот месяц.");
     } else {
+      // Добавляет в отчёт строку с местом, названием и суммой категории.
       top.forEach(([category, amount], index) => {
         lines.push(
           (index + 1) + ". " + category +
@@ -514,6 +553,7 @@
     $("analytics-copy-status").textContent = "";
   }
 
+  // Копирует текст отчёта в буфер обмена и показывает результат.
   async function copyAnalyticsReport() {
     const report = $("analytics-report").textContent;
     const status = $("analytics-copy-status");
@@ -559,6 +599,7 @@
     }
   }
 
+  // Добавляет год в список выбора, соблюдая порядок и пропуская дубликаты.
   function addAnalyticsYear(year) {
     if (!Number.isInteger(year) || year < 1 || year > 9999) return;
 
@@ -580,14 +621,17 @@
     select.insertBefore(option, before);
   }
 
+  // Обновляет аналитику для выбранных месяца и года.
   function renderAnalytics() {
     const selectedMonth = $("analytics-year").value + "-" + $("analytics-month").value;
 
     const selectedExpenses = expenses.filter(
+      // Оставляет расходы за выбранный месяц.
       (expense) => expense.date.slice(0, 7) === selectedMonth
     );
 
     const total = selectedExpenses.reduce(
+      // Прибавляет очередной расход к итогу за выбранный месяц.
       (sum, expense) => sum + expense.amount, 0
     );
 
@@ -599,8 +643,10 @@
     renderAnalyticsReport(selectedMonth, selectedExpenses, total);
   }
 
+  // Обновляет список расходов, итоги текущего месяца, бюджет и аналитику.
   function render() {
     const totals = Object.fromEntries(
+      // Задаёт нулевую сумму для каждой категории.
       categories.map((category) => [category, 0])
     );
 
@@ -608,6 +654,7 @@
     const list = $("expense-list");
     list.replaceChildren();
 
+    // Добавляет расход в список и учитывает его в итогах текущего месяца.
     expenses.forEach((expense) => {
       if (expense.date.slice(0, 7) === month()) {
         totals[expense.category] += expense.amount;
@@ -640,10 +687,12 @@
       button.className = "min-h-11 min-w-11 cursor-pointer rounded-md3-small border-0 bg-error-container px-4 py-2 font-app text-body text-on-error-container hover:bg-error hover:text-on-error focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-error";
       button.textContent = "Удалить";
 
+      // Удаляет расход после подтверждения и обновляет данные на экране.
       button.addEventListener("click", () => {
         if (!confirm("Удалить эту трату?")) return;
 
         const next = expenses.filter(
+          // Оставляет расходы с идентификатором, отличным от удаляемого.
           (item) => item.id !== expense.id
         );
 
@@ -668,6 +717,7 @@
     const totalsBox = $("category-totals");
     totalsBox.replaceChildren();
 
+    // Добавляет строку с итоговой суммой категории за текущий месяц.
     categories.forEach((category) => {
       const row = document.createElement("p");
       row.className = "m-0 flex justify-between gap-2 rounded-md3-medium bg-surface-container px-4 py-2 text-body";
@@ -681,6 +731,7 @@
     renderAnalytics();
   }
 
+  // Проверяет данные формы и сохраняет новый расход.
   $("expense-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -733,6 +784,7 @@
     render();
   });
 
+  // Проверяет сумму и сохраняет бюджет текущего месяца.
   $("budget-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -757,6 +809,7 @@
     render();
   });
 
+  // Проверяет и сохраняет введённые лимиты текущего месяца.
   $("category-limit-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
@@ -799,6 +852,7 @@
 
   const loadedExpenses = readJSON(STORAGE_KEY, []);
   expenses = Array.isArray(loadedExpenses)
+    // Оставляет сохранённые записи с корректной суммой, строкой даты и известной категорией.
     ? loadedExpenses.filter((item) =>
         item &&
         Number.isSafeInteger(item.amount) &&
@@ -825,6 +879,7 @@
   const currentYear = new Date().getFullYear();
 
   const savedYears = expenses
+    // Извлекает год из даты сохранённого расхода.
     .map(expense => Number(expense.date.slice(0, 4)));
 
   const years = new Set(savedYears);
@@ -834,6 +889,7 @@
     years.add(year);
   }
 
+  // Сравнивает годы для сортировки от раннего к позднему.
   [...years].sort((a, b) => a - b).forEach(addAnalyticsYear);
 
   $("analytics-year").value = String(currentYear);
