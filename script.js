@@ -17,6 +17,31 @@
   let budgets = {};
   let limits = {};
 
+  // Показывает приветствие по местному времени и случайный совет.
+  function showGreeting() {
+    const hour = new Date().getHours();
+    const greeting = $("greeting");
+
+    if (hour < 12) {
+      greeting.textContent = "Доброе утро";
+    } else if (hour < 18) {
+      greeting.textContent = "Добрый день";
+    } else {
+      greeting.textContent = "Добрый вечер";
+    }
+
+    const tips = [
+      "Записывайте расходы в тот же день.",
+      "Планируйте бюджет в начале месяца.",
+      "Сравнивайте расходы с предыдущим месяцем.",
+      "Проверяйте остаток бюджета перед покупкой.",
+      "Избегайте необдуманных покупок.",
+      "Откладывайте часть дохода на финансовую подушку."
+    ];
+    const tipIndex = Math.floor(Math.random() * tips.length);
+    $("daily-tip").textContent = "Совет дня. " + tips[tipIndex];
+  }
+
   function today() {
     const now = new Date();
     return new Date(
@@ -826,4 +851,5 @@
   updateBankField();
   renderLimitFields();
   render();
+  showGreeting();
 })();
