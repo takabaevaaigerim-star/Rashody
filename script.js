@@ -15,9 +15,19 @@
     "Одежда", "Здоровье", "Кредиты", "Рассрочки", "Другое"
   ];
 
+  const tips = [
+    "Записывайте расходы в тот же день.",
+    "Планируйте бюджет в начале месяца.",
+    "Сравнивайте расходы с предыдущим месяцем.",
+    "Проверяйте остаток бюджета перед покупкой.",
+    "Избегайте необдуманных покупок.",
+    "Откладывайте часть дохода на финансовую подушку."
+  ];
+
   let expenses = [];
   let budgets = {};
   let limits = {};
+  let tipIndex = 0;
 
   // Показывает приветствие по местному времени и случайный совет.
   function showGreeting() {
@@ -32,15 +42,16 @@
       greeting.textContent = "Добрый вечер";
     }
 
-    const tips = [
-      "Записывайте расходы в тот же день.",
-      "Планируйте бюджет в начале месяца.",
-      "Сравнивайте расходы с предыдущим месяцем.",
-      "Проверяйте остаток бюджета перед покупкой.",
-      "Избегайте необдуманных покупок.",
-      "Откладывайте часть дохода на финансовую подушку."
-    ];
-    const tipIndex = Math.floor(Math.random() * tips.length);
+    tipIndex = Math.floor(Math.random() * tips.length);
+    $("daily-tip").textContent = "Совет дня. " + tips[tipIndex];
+  }
+
+  // Показывает следующий совет и возвращается к первому после последнего.
+  function showNextTip() {
+    tipIndex = tipIndex + 1;
+    if (tipIndex >= tips.length) {
+      tipIndex = 0;
+    }
     $("daily-tip").textContent = "Совет дня. " + tips[tipIndex];
   }
 
@@ -902,6 +913,7 @@
   $("analytics-copy-button").addEventListener(
     "click", copyAnalyticsReport
   );
+  $("next-tip-button").addEventListener("click", showNextTip);
 
   $("date").value = today();
   updateBankField();
