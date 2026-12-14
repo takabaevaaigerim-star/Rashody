@@ -103,6 +103,30 @@
     return amount;
   }
 
+  // Возвращает сообщение об ошибке, если категории нет в списке расходов.
+  function checkExpenseCategory(category) {
+    return categories.includes(category) ? "" : "Выберите категорию из списка";
+  }
+
+  // Проверяет дату расхода по сегодняшней дате в местном календаре.
+  function checkExpenseDate(dateInput) {
+    const date = dateInput.valueAsNumber;
+    if (dateInput.validity.badInput || Number.isNaN(date)) {
+      return "Выберите дату";
+    }
+    return date > Date.parse(today()) ? "Дата не может быть в будущем" : "";
+  }
+
+  // Обновляет сообщение под полем и признак ошибки для средств доступности.
+  function showExpenseFieldError(field, errorElement, message) {
+    errorElement.textContent = message;
+    if (message === "") {
+      field.removeAttribute("aria-invalid");
+    } else {
+      field.setAttribute("aria-invalid", "true");
+    }
+  }
+
   // Читает данные из localStorage и возвращает запасное значение при ошибке или отсутствии данных.
   function readJSON(key, fallback) {
     try {
@@ -785,18 +809,25 @@
 
   const expenseAmount = $("amount");
   const expenseAmountError = $("amount-error");
+  const expenseCategory = $("category");
+  const expenseCategoryError = $("category-error");
+  const expenseDate = $("date");
+  const expenseDateError = $("date-error");
 
   // Обновляет уже показанную ошибку по мере исправления суммы.
   expenseAmount.addEventListener("input", () => {
     if (expenseAmountError.textContent === "") return;
 
     const amount = checkExpenseAmount(expenseAmount.value);
-    if (typeof amount === "number") {
-      expenseAmountError.textContent = "";
-      expenseAmount.removeAttribute("aria-invalid");
-    } else {
-      expenseAmountError.textContent = amount;
-    }
+    showExpenseFieldError(
+      expenseAmount, expenseAmountError, typeof amount === "string" ? amount : ""
+    );
+  });
+
+  // Обновляет уже показанную ошибку при изменении даты.
+  expenseDate.addEventListener("input", () => {
+    if (expenseDateError.textContent === "") return;
+    showExpenseFieldError(expenseDate, expenseDateError, checkExpenseDate(expenseDate));
   });
 
   // Проверяет данные формы и сохраняет новый расход.
@@ -804,24 +835,27 @@
     event.preventDefault();
 
     const amount = checkExpenseAmount(expenseAmount.value);
+    const category = expenseCategory.value;
+    const amountError = typeof amount === "string" ? amount : "";
+    const categoryError = checkExpenseCategory(category);
+    const dateError = checkExpenseDate(expenseDate);
 
-    if (typeof amount === "string") {
-      $("error").textContent = "";
-      expenseAmountError.textContent = amount;
-      expenseAmount.setAttribute("aria-invalid", "true");
-      expenseAmount.focus();
+    $("error").textContent = "";
+    showExpenseFieldError(expenseAmount, expenseAmountError, amountError);
+    showExpenseFieldError(expenseCategory, expenseCategoryError, categoryError);
+    showExpenseFieldError(expenseDate, expenseDateError, dateError);
+
+    if (amountError || categoryError || dateError) {
+      if (amountError) {
+        expenseAmount.focus();
+      } else if (categoryError) {
+        expenseCategory.focus();
+      } else {
+        expenseDate.focus();
+      }
       return;
     }
 
-    expenseAmountError.textContent = "";
-    expenseAmount.removeAttribute("aria-invalid");
-
-    if (!$("date").value) {
-      $("error").textContent = "Выберите дату";
-      return;
-    }
-
-    const category = $("category").value;
     let bank = "";
 
     if (["Кредиты", "Рассрочки"].includes(category)) {
@@ -839,7 +873,7 @@
       id: Date.now() + "-" + Math.random(),
       amount,
       category,
-      date: $("date").value,
+      date: expenseDate.value,
       comment: $("comment").value.trim(),
       bank
     }, ...expenses];
@@ -850,8 +884,7 @@
     }
 
     expenses = next;
-    addAnalyticsYear(Number($("date").value.slice(0, 4)));
-    $("error").textContent = "";
+    addAnalyticsYear(Number(expenseDate.value.slice(0, 4)));
     expenseAmount.value = "";
     $("comment").value = "";
     updateCommentCounter();
@@ -921,7 +954,14 @@
     render();
   });
 
-  $("category").addEventListener("change", updateBankField);
+  // Обновляет видимость банковских полей и уже показанную ошибку категории.
+  expenseCategory.addEventListener("change", () => {
+    updateBankField();
+    if (expenseCategoryError.textContent === "") return;
+    showExpenseFieldError(
+      expenseCategory, expenseCategoryError, checkExpenseCategory(expenseCategory.value)
+    );
+  });
   $("bank").addEventListener("change", updateBankField);
 
   const loadedExpenses = readJSON(STORAGE_KEY, []);

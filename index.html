@@ -93,20 +93,24 @@
           </label>
           <p id="amount-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
         </div>
-        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Категория
-          <select id="category" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
-            <option value="Еда">Еда (старые записи)</option>
-            <option value="Продукты">Продукты</option>
-            <option value="Кафе">Кафе и рестораны</option>
-            <option value="Транспорт">Транспорт</option>
-            <option value="Дом">Дом и коммунальные услуги</option>
-            <option value="Одежда">Одежда</option>
-            <option value="Здоровье">Здоровье</option>
-            <option value="Кредиты">Кредиты</option>
-            <option value="Рассрочки">Рассрочки</option>
-            <option value="Другое">Другое</option>
-          </select>
-        </label>
+        <div class="flex min-w-0 flex-col gap-2">
+          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Категория
+            <select id="category" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                    aria-describedby="category-error">
+              <option value="Еда">Еда (старые записи)</option>
+              <option value="Продукты">Продукты</option>
+              <option value="Кафе">Кафе и рестораны</option>
+              <option value="Транспорт">Транспорт</option>
+              <option value="Дом">Дом и коммунальные услуги</option>
+              <option value="Одежда">Одежда</option>
+              <option value="Здоровье">Здоровье</option>
+              <option value="Кредиты">Кредиты</option>
+              <option value="Рассрочки">Рассрочки</option>
+              <option value="Другое">Другое</option>
+            </select>
+          </label>
+          <p id="category-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
+        </div>
 
         <div id="bank-field" class="grid gap-4 lg:col-span-full lg:grid-cols-2" hidden>
           <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Банк
@@ -126,10 +130,14 @@
           </label>
         </div>
 
-        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Дата
-          <input id="date" type="date"
-                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
-        </label>
+        <div class="flex min-w-0 flex-col gap-2">
+          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Дата
+            <input id="date" type="date"
+                   class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary"
+                   aria-describedby="date-error">
+          </label>
+          <p id="date-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
+        </div>
         <div class="flex min-w-0 flex-col gap-2">
           <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Комментарий
             <input id="comment" type="text"
