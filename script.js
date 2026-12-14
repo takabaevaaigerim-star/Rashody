@@ -758,6 +758,15 @@
     renderAnalytics();
   }
 
+  // Показывает число введённых символов и лимит поля «Комментарий».
+  function updateCommentCounter() {
+    const comment = $("comment");
+    $("comment-counter").textContent = comment.value.length + " / " + comment.maxLength;
+  }
+
+  $("comment").addEventListener("input", updateCommentCounter);
+  updateCommentCounter();
+
   // Проверяет данные формы и сохраняет новый расход.
   $("expense-form").addEventListener("submit", (event) => {
     event.preventDefault();
@@ -808,6 +817,7 @@
     $("error").textContent = "";
     $("amount").value = "";
     $("comment").value = "";
+    updateCommentCounter();
     render();
   });
 

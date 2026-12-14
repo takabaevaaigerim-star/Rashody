@@ -127,11 +127,14 @@
           <input id="date" type="date"
                  class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-primary">
         </label>
-        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Комментарий
-          <input id="comment" type="text"
-                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
-                 placeholder="Необязательно">
-        </label>
+        <div class="flex min-w-0 flex-col gap-2">
+          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Комментарий
+            <input id="comment" type="text"
+                   class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                   placeholder="Необязательно" maxlength="200" aria-describedby="comment-counter">
+          </label>
+          <span id="comment-counter" class="text-right text-label text-on-surface-variant">0 / 200</span>
+        </div>
         <p id="error" class="m-0 text-body text-error empty:hidden lg:col-span-full" role="alert"></p>
         <button type="submit"
                 class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:col-span-full lg:justify-self-start">Добавить расход</button>
