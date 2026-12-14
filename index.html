@@ -285,21 +285,30 @@
 
     <!-- ДЗ 4 — Шаг 4 -->
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 border border-solid border-secondary-container md:col-span-full">
-      <h2 class="mt-0 mb-4 text-title font-bold">Финансовый отчёт</h2>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 class="m-0 text-title font-bold">Финансовый отчёт</h2>
+        <button id="analytics-report-toggle" type="button" aria-expanded="true"
+                aria-controls="analytics-report-content"
+                class="min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-secondary-container px-4 py-2 font-app text-body font-semibold text-primary hover:bg-primary hover:text-on-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary">
+          Свернуть
+        </button>
+      </div>
 
-      <p class="section-hint my-4 text-body text-on-surface-variant">
-        Скопируйте отчёт за выбранный месяц,
-        чтобы сохранить его или отправить.
-      </p>
+      <div id="analytics-report-content">
+        <p class="section-hint my-4 text-body text-on-surface-variant">
+          Скопируйте отчёт за выбранный месяц,
+          чтобы сохранить его или отправить.
+        </p>
 
-      <pre id="analytics-report" class="my-4 rounded-md3-medium border border-solid border-secondary-container bg-surface-container p-4 font-app text-body whitespace-pre-wrap wrap-anywhere"></pre>
+        <pre id="analytics-report" class="my-4 rounded-md3-medium border border-solid border-secondary-container bg-surface-container p-4 font-app text-body whitespace-pre-wrap wrap-anywhere"></pre>
 
-      <button id="analytics-copy-button" type="button"
-              class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-auto">
-        Скопировать отчёт
-      </button>
+        <button id="analytics-copy-button" type="button"
+                class="mt-2 w-full min-h-11 min-w-11 cursor-pointer rounded-md3-extra-large border-0 bg-primary px-6 py-2 font-app text-body font-semibold text-on-primary hover:bg-secondary-container hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:w-auto">
+          Скопировать отчёт
+        </button>
 
-      <p id="analytics-copy-status" class="mt-2 mb-0 text-label text-primary empty:hidden" role="status"></p>
+        <p id="analytics-copy-status" class="mt-2 mb-0 text-label text-primary empty:hidden" role="status"></p>
+      </div>
     </section>
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 md:col-span-full">

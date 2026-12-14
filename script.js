@@ -564,6 +564,22 @@
     $("analytics-copy-status").textContent = "";
   }
 
+  // Сворачивает или разворачивает финансовый отчёт.
+  function toggleAnalyticsReport() {
+    const button = $("analytics-report-toggle");
+    const content = $("analytics-report-content");
+
+    if (content.hidden) {
+      content.hidden = false;
+      button.textContent = "Свернуть";
+      button.setAttribute("aria-expanded", "true");
+    } else {
+      content.hidden = true;
+      button.textContent = "Развернуть";
+      button.setAttribute("aria-expanded", "false");
+    }
+  }
+
   // Копирует текст отчёта в буфер обмена и показывает результат.
   async function copyAnalyticsReport() {
     const report = $("analytics-report").textContent;
@@ -910,6 +926,7 @@
     "change", renderAnalytics
   );
   $("analytics-month").addEventListener("change", renderAnalytics);
+  $("analytics-report-toggle").addEventListener("click", toggleAnalyticsReport);
   $("analytics-copy-button").addEventListener(
     "click", copyAnalyticsReport
   );
