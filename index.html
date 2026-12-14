@@ -84,12 +84,15 @@
 
     <section class="mb-6 rounded-md3-large bg-surface p-6 text-on-surface shadow-elevation-1 [@media(max-width:375px)]:p-4 xl:col-span-3">
       <h2 class="mt-0 mb-4 text-title font-bold">Добавить расход</h2>
-      <form id="expense-form" class="grid gap-4 lg:grid-cols-2">
-        <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Сумма, ₸
-          <input id="amount" type="text"
-                 class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
-                 inputmode="numeric" placeholder="Например: 5000">
-        </label>
+      <form id="expense-form" class="grid gap-4 lg:grid-cols-2" novalidate>
+        <div class="flex min-w-0 flex-col gap-2">
+          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Сумма, ₸
+            <input id="amount" type="text"
+                   class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                   inputmode="numeric" placeholder="Например: 5000" aria-describedby="amount-error">
+          </label>
+          <p id="amount-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
+        </div>
         <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Категория
           <select id="category" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
             <option value="Еда">Еда (старые записи)</option>

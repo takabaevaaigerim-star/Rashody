@@ -87,6 +87,22 @@
       ? number : null;
   }
 
+  // Возвращает сумму нового расхода или текст ошибки.
+  function checkExpenseAmount(raw) {
+    const text = raw.trim().replace(/\s/g, "");
+    const amount = Number(text);
+
+    if (text === "") {
+      return "Введите сумму";
+    } else if (Number.isNaN(amount) || !/^-?\d+$/.test(text)) {
+      return "Введите сумму в целых тенге, например 5 000";
+    } else if (amount < 1 || amount > 10_000_000) {
+      return "Введите сумму от 1 до 10 000 000 ₸";
+    }
+
+    return amount;
+  }
+
   // Читает данные из localStorage и возвращает запасное значение при ошибке или отсутствии данных.
   function readJSON(key, fallback) {
     try {
@@ -767,17 +783,38 @@
   $("comment").addEventListener("input", updateCommentCounter);
   updateCommentCounter();
 
+  const expenseAmount = $("amount");
+  const expenseAmountError = $("amount-error");
+
+  // Обновляет уже показанную ошибку по мере исправления суммы.
+  expenseAmount.addEventListener("input", () => {
+    if (expenseAmountError.textContent === "") return;
+
+    const amount = checkExpenseAmount(expenseAmount.value);
+    if (typeof amount === "number") {
+      expenseAmountError.textContent = "";
+      expenseAmount.removeAttribute("aria-invalid");
+    } else {
+      expenseAmountError.textContent = amount;
+    }
+  });
+
   // Проверяет данные формы и сохраняет новый расход.
   $("expense-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const amount = parseAmount($("amount").value);
+    const amount = checkExpenseAmount(expenseAmount.value);
 
-    if (amount === null) {
-      $("error").textContent =
-        "Введите положительную сумму в целых тенге";
+    if (typeof amount === "string") {
+      $("error").textContent = "";
+      expenseAmountError.textContent = amount;
+      expenseAmount.setAttribute("aria-invalid", "true");
+      expenseAmount.focus();
       return;
     }
+
+    expenseAmountError.textContent = "";
+    expenseAmount.removeAttribute("aria-invalid");
 
     if (!$("date").value) {
       $("error").textContent = "Выберите дату";
@@ -815,7 +852,7 @@
     expenses = next;
     addAnalyticsYear(Number($("date").value.slice(0, 4)));
     $("error").textContent = "";
-    $("amount").value = "";
+    expenseAmount.value = "";
     $("comment").value = "";
     updateCommentCounter();
     render();
