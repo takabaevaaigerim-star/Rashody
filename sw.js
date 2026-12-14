@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "rashody-pwa-v12";
+const CACHE_NAME = "rashody-pwa-v13";
 const TAILWIND_URL = "https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4";
 
 const FILES = [

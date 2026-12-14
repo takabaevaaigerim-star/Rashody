@@ -113,21 +113,27 @@
         </div>
 
         <div id="bank-field" class="grid gap-4 lg:col-span-full lg:grid-cols-2" hidden>
-          <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Банк
-            <select id="bank" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary">
-              <option value="Kaspi Bank">Kaspi Bank</option>
-              <option value="Halyk Bank">Halyk Bank</option>
-              <option value="Банк ЦентрКредит">Банк ЦентрКредит</option>
-              <option value="ForteBank">ForteBank</option>
-              <option value="Другой банк">Другой банк</option>
-            </select>
-          </label>
-          <label id="custom-bank-field" class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant" hidden>
-            Название банка
-            <input id="custom-bank" type="text"
-                   class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
-                   placeholder="Введите название банка">
-          </label>
+          <div class="flex min-w-0 flex-col gap-2">
+            <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Банк
+              <select id="bank" class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                      aria-describedby="bank-error">
+                <option value="Kaspi Bank">Kaspi Bank</option>
+                <option value="Halyk Bank">Halyk Bank</option>
+                <option value="Банк ЦентрКредит">Банк ЦентрКредит</option>
+                <option value="ForteBank">ForteBank</option>
+                <option value="Другой банк">Другой банк</option>
+              </select>
+            </label>
+            <p id="bank-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
+          </div>
+          <div id="custom-bank-field" class="flex min-w-0 flex-col gap-2" hidden>
+            <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Название банка
+              <input id="custom-bank" type="text"
+                     class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
+                     placeholder="Введите название банка" aria-describedby="custom-bank-error">
+            </label>
+            <p id="custom-bank-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
+          </div>
         </div>
 
         <div class="flex min-w-0 flex-col gap-2">
@@ -142,8 +148,9 @@
           <label class="flex min-w-0 flex-col gap-2 text-label font-semibold text-on-surface-variant">Комментарий
             <input id="comment" type="text"
                    class="min-h-11 w-full min-w-0 rounded-md3-small border border-solid border-outline bg-surface px-4 py-2 font-app text-body text-on-surface placeholder:text-on-surface-variant placeholder:opacity-100 focus:outline-2 focus:outline-offset-2 focus:outline-primary"
-                   placeholder="Необязательно" maxlength="200" aria-describedby="comment-counter">
+                   placeholder="Необязательно" maxlength="200" aria-describedby="comment-error comment-counter">
           </label>
+          <p id="comment-error" class="m-0 text-body text-error wrap-anywhere empty:hidden" role="alert"></p>
           <span id="comment-counter" class="text-right text-label text-on-surface-variant">0 / 200</span>
         </div>
         <p id="error" class="m-0 text-body text-error empty:hidden lg:col-span-full" role="alert"></p>

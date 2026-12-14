@@ -15,6 +15,9 @@
     "Одежда", "Здоровье", "Кредиты", "Рассрочки", "Другое"
   ];
 
+  const otherBank = "Другой банк";
+  const banks = ["Kaspi Bank", "Halyk Bank", "Банк ЦентрКредит", "ForteBank", otherBank];
+
   const tips = [
     "Записывайте расходы в тот же день.",
     "Планируйте бюджет в начале месяца.",
@@ -108,6 +111,16 @@
     return categories.includes(category) ? "" : "Выберите категорию из списка";
   }
 
+  // Возвращает сообщение об ошибке, если банк отсутствует в списке.
+  function checkExpenseBank(bank) {
+    return banks.includes(bank) ? "" : "Выберите банк из списка";
+  }
+
+  // Проверяет, что для другого банка введено название.
+  function checkExpenseCustomBank(raw) {
+    return raw.trim() === "" ? "Введите название банка" : "";
+  }
+
   // Проверяет дату расхода по сегодняшней дате в местном календаре.
   function checkExpenseDate(dateInput) {
     const date = dateInput.valueAsNumber;
@@ -115,6 +128,16 @@
       return "Выберите дату";
     }
     return date > Date.parse(today()) ? "Дата не может быть в будущем" : "";
+  }
+
+  // Проверяет длину комментария и отклоняет ввод из одних пробелов.
+  function checkExpenseComment(raw, maxLength) {
+    if (raw.length > maxLength) {
+      return "Комментарий должен быть не длиннее 200 символов";
+    } else if (raw !== "" && raw.trim() === "") {
+      return "Введите комментарий или оставьте поле пустым";
+    }
+    return "";
   }
 
   // Обновляет сообщение под полем и признак ошибки для средств доступности.
@@ -158,10 +181,17 @@
   // Показывает поля выбора и ввода банка в зависимости от категории и выбранного банка.
   function updateBankField() {
     const needsBank = ["Кредиты", "Рассрочки"]
-      .includes($("category").value);
-    $("bank-field").hidden = !needsBank;
-    $("custom-bank-field").hidden =
-      !needsBank || $("bank").value !== "Другой банк";
+      .includes(expenseCategory.value);
+    const needsCustomBank = needsBank && expenseBank.value === otherBank;
+    expenseBankField.hidden = !needsBank;
+    expenseCustomBankField.hidden = !needsCustomBank;
+
+    if (!needsBank) {
+      showExpenseFieldError(expenseBank, expenseBankError, "");
+    }
+    if (!needsCustomBank) {
+      showExpenseFieldError(expenseCustomBank, expenseCustomBankError, "");
+    }
   }
 
   // Выводит поля лимитов по категориям на текущий месяц.
@@ -800,19 +830,42 @@
 
   // Показывает число введённых символов и лимит поля «Комментарий».
   function updateCommentCounter() {
-    const comment = $("comment");
-    $("comment-counter").textContent = comment.value.length + " / " + comment.maxLength;
+    $("comment-counter").textContent = expenseComment.value.length + " / " + expenseComment.maxLength;
   }
-
-  $("comment").addEventListener("input", updateCommentCounter);
-  updateCommentCounter();
 
   const expenseAmount = $("amount");
   const expenseAmountError = $("amount-error");
   const expenseCategory = $("category");
   const expenseCategoryError = $("category-error");
+  const expenseBankField = $("bank-field");
+  const expenseBank = $("bank");
+  const expenseBankError = $("bank-error");
+  const expenseCustomBankField = $("custom-bank-field");
+  const expenseCustomBank = $("custom-bank");
+  const expenseCustomBankError = $("custom-bank-error");
   const expenseDate = $("date");
   const expenseDateError = $("date-error");
+  const expenseComment = $("comment");
+  const expenseCommentError = $("comment-error");
+
+  // Обновляет счётчик и уже показанную ошибку комментария по мере ввода.
+  expenseComment.addEventListener("input", () => {
+    updateCommentCounter();
+    if (expenseCommentError.textContent === "") return;
+    showExpenseFieldError(
+      expenseComment, expenseCommentError,
+      checkExpenseComment(expenseComment.value, expenseComment.maxLength)
+    );
+  });
+  updateCommentCounter();
+
+  // Обновляет уже показанную ошибку по мере исправления названия банка.
+  expenseCustomBank.addEventListener("input", () => {
+    if (expenseCustomBankError.textContent === "") return;
+    showExpenseFieldError(
+      expenseCustomBank, expenseCustomBankError, checkExpenseCustomBank(expenseCustomBank.value)
+    );
+  });
 
   // Обновляет уже показанную ошибку по мере исправления суммы.
   expenseAmount.addEventListener("input", () => {
@@ -834,39 +887,35 @@
   $("expense-form").addEventListener("submit", (event) => {
     event.preventDefault();
 
+    updateBankField();
+    updateCommentCounter();
+
     const amount = checkExpenseAmount(expenseAmount.value);
     const category = expenseCategory.value;
-    const amountError = typeof amount === "string" ? amount : "";
-    const categoryError = checkExpenseCategory(category);
-    const dateError = checkExpenseDate(expenseDate);
+    const bank = expenseBankField.hidden ? "" : expenseBank.value;
+    const customBank = expenseCustomBankField.hidden ? "" : expenseCustomBank.value;
+    const fields = [
+      [expenseAmount, expenseAmountError, typeof amount === "string" ? amount : ""],
+      [expenseCategory, expenseCategoryError, checkExpenseCategory(category)],
+      [expenseBank, expenseBankError, expenseBankField.hidden ? "" : checkExpenseBank(bank)],
+      [expenseCustomBank, expenseCustomBankError,
+        expenseCustomBankField.hidden ? "" : checkExpenseCustomBank(customBank)],
+      [expenseDate, expenseDateError, checkExpenseDate(expenseDate)],
+      [expenseComment, expenseCommentError, checkExpenseComment(expenseComment.value, expenseComment.maxLength)]
+    ];
 
     $("error").textContent = "";
-    showExpenseFieldError(expenseAmount, expenseAmountError, amountError);
-    showExpenseFieldError(expenseCategory, expenseCategoryError, categoryError);
-    showExpenseFieldError(expenseDate, expenseDateError, dateError);
-
-    if (amountError || categoryError || dateError) {
-      if (amountError) {
-        expenseAmount.focus();
-      } else if (categoryError) {
-        expenseCategory.focus();
-      } else {
-        expenseDate.focus();
+    let firstInvalidField = null;
+    for (const [field, errorElement, message] of fields) {
+      showExpenseFieldError(field, errorElement, message);
+      if (message !== "" && firstInvalidField === null) {
+        firstInvalidField = field;
       }
-      return;
     }
 
-    let bank = "";
-
-    if (["Кредиты", "Рассрочки"].includes(category)) {
-      bank = $("bank").value === "Другой банк"
-        ? $("custom-bank").value.trim()
-        : $("bank").value;
-
-      if (!bank) {
-        $("error").textContent = "Укажите банк";
-        return;
-      }
+    if (firstInvalidField !== null) {
+      firstInvalidField.focus();
+      return;
     }
 
     const next = [{
@@ -874,8 +923,8 @@
       amount,
       category,
       date: expenseDate.value,
-      comment: $("comment").value.trim(),
-      bank
+      comment: expenseComment.value.trim(),
+      bank: bank === otherBank ? customBank.trim() : bank
     }, ...expenses];
 
     if (!saveJSON(STORAGE_KEY, next)) {
@@ -886,7 +935,7 @@
     expenses = next;
     addAnalyticsYear(Number(expenseDate.value.slice(0, 4)));
     expenseAmount.value = "";
-    $("comment").value = "";
+    expenseComment.value = "";
     updateCommentCounter();
     render();
   });
@@ -962,7 +1011,12 @@
       expenseCategory, expenseCategoryError, checkExpenseCategory(expenseCategory.value)
     );
   });
-  $("bank").addEventListener("change", updateBankField);
+  // Обновляет видимость названия банка и уже показанную ошибку выбора банка.
+  expenseBank.addEventListener("change", () => {
+    updateBankField();
+    if (expenseBankError.textContent === "") return;
+    showExpenseFieldError(expenseBank, expenseBankError, checkExpenseBank(expenseBank.value));
+  });
 
   const loadedExpenses = readJSON(STORAGE_KEY, []);
   expenses = Array.isArray(loadedExpenses)
