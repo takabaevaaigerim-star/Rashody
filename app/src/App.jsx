@@ -23,6 +23,13 @@ const spends = [
     date: '2026-12-18',
     comment: '',
   },
+  {
+    id: 'pharmacy',
+    category: 'Аптека',
+    amount: 3000,
+    date: '2026-12-18',
+    comment: 'Витамины',
+  },
 ]
 
 function App() {
