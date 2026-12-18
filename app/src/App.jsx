@@ -36,7 +36,7 @@ const spends = [
 function App() {
   return (
     <main className="mx-auto w-full max-w-[960px] px-4 py-4 sm:px-6 sm:py-8">
-      <Header title="Мои финансы на React" />
+      <Header title="Мои финансы на React" subtitle="Мир во всём мире" />
 
       <ul className="m-0 grid list-none gap-4 p-0 sm:grid-cols-2 lg:grid-cols-3" role="list">
         {spends.map((spend) => (
