@@ -1,12 +1,37 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>app</title>
+    <title>Мои финансы на React</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <style type="text/tailwindcss">
+      @theme static {
+        --color-primary: #65558f;
+        --color-secondary-container: #ece4fa;
+        --color-on-secondary-container: #211f26;
+        --color-background: #f9f6fc;
+        --color-on-background: #211f26;
+        --color-surface: #fffbfe;
+        --color-on-surface: #211f26;
+        --color-on-surface-variant: #49454f;
+
+        --font-app: Arial, sans-serif;
+        --text-headline: 2rem;
+        --text-headline--line-height: 2.5rem;
+        --text-title: 1.25rem;
+        --text-title--line-height: 1.75rem;
+        --text-body: 1rem;
+        --text-body--line-height: 1.5rem;
+        --text-label: 0.875rem;
+        --text-label--line-height: 1.25rem;
+
+        --radius-md3-large: 16px;
+        --shadow-elevation-1: 0 1px 2px rgb(0 0 0 / 12%), 0 1px 3px rgb(0 0 0 / 8%);
+      }
+    </style>
   </head>
-  <body>
+  <body class="m-0 bg-background font-app text-on-background">
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
